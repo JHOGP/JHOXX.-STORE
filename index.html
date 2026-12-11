@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a18">
+  <meta name="description" content="Recarga diamantes, pases y fragmentos universales de Free Fire en JHOXX.STORE. Haz tu pedido por WhatsApp.">
+  <title>JHOXX.STORE — Recargas Free Fire</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a18;
+      --panel: #111328;
+      --panel-2: #151831;
+      --text: #f7f7ff;
+      --muted: #a7abc4;
+      --cyan: #66e8ff;
+      --purple: #9272ff;
+      --line: rgba(159, 164, 220, .16);
+      --glow: 0 0 30px rgba(100, 207, 255, .15);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 82% 2%, rgba(119, 70, 255, .17), transparent 34rem),
+        radial-gradient(ellipse at 4% 32%, rgba(31, 170, 225, .09), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(9,10,24,.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900; letter-spacing: .06em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px;
+      color: #080a18; background: linear-gradient(135deg, var(--cyan), #a4f5ff);
+      box-shadow: 0 0 22px rgba(102,232,255,.35);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta { padding: 10px 15px; border: 1px solid rgba(102,232,255,.35); border-radius: 10px; color: var(--cyan); }
+
+    .hero { position: relative; padding: 96px 0 82px; overflow: hidden; }
+    .hero:after {
+      content: ""; position: absolute; z-index: -1; width: 440px; height: 440px; top: 16px; right: 3%;
+      border: 1px solid rgba(125, 120, 255, .12); border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(125,120,255,.025), 0 0 0 92px rgba(125,120,255,.02);
+    }
+    .hero-content { max-width: 740px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--cyan);
+      font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { margin: 22px 0 17px; max-width: 760px; font-size: clamp(42px, 7vw, 76px); line-height: .99; letter-spacing: -.065em; }
+    .gradient-text { color: transparent; background: linear-gradient(90deg, #72eaff, #9b83ff 78%); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 540px; margin: 0; color: var(--muted); font-size: clamp(15px, 2vw, 18px); line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 47px; padding: 0 19px;
+      border: 0; border-radius: 12px; cursor: pointer; font-size: 13px; font-weight: 800; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #07101a; background: linear-gradient(100deg, #70e9ff, #9df4ff); box-shadow: 0 8px 26px rgba(73,207,241,.2); }
+    .button-primary:hover { box-shadow: 0 10px 32px rgba(73,207,241,.32); }
+    .button-quiet { border: 1px solid var(--line); background: rgba(255,255,255,.035); color: var(--text); }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 38px; color: #c1c4d6; font-size: 12px; }
+    .hero-notes span { display: inline-flex; align-items: center; gap: 8px; }
+    .check { color: var(--cyan); font-weight: 900; }
+
+    .catalog { padding: 44px 0 90px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .section-kicker { color: var(--purple); font-size: 10px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin: 9px 0 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.045em; }
+    .section-copy { max-width: 330px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .product-card {
+      position: relative; display: flex; flex-direction: column; min-height: 194px; padding: 19px;
+      overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(24,27,54,.96), rgba(15,17,37,.96));
+      transition: transform .22s, border-color .22s, box-shadow .22s;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(102,232,255,.42); box-shadow: var(--glow); }
+    .product-card:before { content: ""; position: absolute; width: 110px; height: 110px; top: -55px; right: -40px; border-radius: 50%; background: rgba(132,103,255,.09); filter: blur(12px); }
+    .product-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-icon { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid rgba(102,232,255,.22); border-radius: 12px; color: var(--cyan); background: rgba(102,232,255,.07); }
+    .product-icon svg { width: 21px; height: 21px; }
+    .product-tag { color: #aaa5d0; font-size: 9px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .product-name { margin: 17px 0 5px; font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
+    .product-detail { color: var(--muted); font-size: 11px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
+    .product-price { font-size: 21px; font-weight: 900; letter-spacing: -.045em; }
+    .product-price small { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: 0; }
+    .buy-button { min-height: 38px; padding: 0 14px; border-radius: 10px; font-size: 11px; }
+    .pass-grid { grid-template-columns: minmax(0, 1fr); }
+    .pass-grid .product-card { min-height: 160px; }
+    .pass-grid .product-bottom { max-width: 350px; }
+    .divider { height: 1px; margin: 60px 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+    .payments { padding: 25px 0 75px; }
+    .payment-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 28px 32px;
+      border: 1px solid rgba(146,114,255,.22); border-radius: 22px;
+      background: linear-gradient(115deg, rgba(92,65,171,.12), rgba(33,114,147,.09));
+    }
+    .payment-panel h2 { margin-top: 8px; font-size: 23px; }
+    .payment-panel p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .payment-logos { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .payment-logo {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(10,12,30,.55);
+      font-size: 12px; font-weight: 850; letter-spacing: -.02em;
+    }
+    .payment-logo b { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 7px; font-size: 9px; }
+    .yape b { color: #fff; background: #7928ca; }
+    .paypal b { color: #fff; background: #1769aa; font-style: italic; }
+    .prexpe b { color: #111; background: #8dff8d; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.07); padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-contact { color: var(--cyan); font-weight: 750; }
+    .whatsapp-float {
+      position: fixed; z-index: 4; right: max(22px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+      display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(180,255,205,.38);
+      border-radius: 50%; color: #07180d; background: #66e89a; box-shadow: 0 8px 28px rgba(68,233,133,.25);
+      transition: transform .2s;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); }
+    .whatsapp-float svg { width: 24px; height: 24px; }
+
+    dialog {
+      width: min(480px, calc(100% - 28px)); max-width: none; max-height: min(92dvh, 760px); padding: 0;
+      overflow: auto; border: 1px solid rgba(119,213,255,.26); border-radius: 22px;
+      color: var(--text); background: #111328; box-shadow: 0 28px 90px rgba(0,0,0,.62), 0 0 40px rgba(84,166,255,.13);
+    }
+    dialog::backdrop { background: rgba(3,4,14,.78); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 23px 24px 15px; }
+    .modal-head h2 { margin: 7px 0 0; font-size: 23px; }
+    .icon-button { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: transparent; cursor: pointer; }
+    .icon-button:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+    .order-summary { margin: 0 24px 20px; padding: 14px 15px; border: 1px solid rgba(102,232,255,.16); border-radius: 13px; background: rgba(102,232,255,.045); }
+    .summary-label { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; font-weight: 750; }
+    .summary-row strong { color: var(--cyan); font-size: 18px; }
+    .order-form { padding: 0 24px 24px; }
+    .field { display: block; margin-top: 16px; }
+    .field label, .field-label { display: block; margin-bottom: 8px; color: #dfe1f2; font-size: 12px; font-weight: 750; }
+    .optional { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .field input, .field select {
+      width: 100%; min-height: 47px; padding: 0 13px; border: 1px solid rgba(168,173,220,.2); border-radius: 11px;
+      outline: none; color: var(--text); background: #0c0e20; font-size: 14px;
+    }
+    .field input::placeholder { color: #6f738f; }
+    .field input:focus, .field select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(102,232,255,.1); }
+    .payment-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .payment-option { position: relative; }
+    .payment-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .payment-option span {
+      display: grid; place-items: center; min-height: 43px; padding: 7px 5px; border: 1px solid rgba(168,173,220,.2);
+      border-radius: 10px; color: #c4c6d9; background: #0c0e20; cursor: pointer; font-size: 11px; font-weight: 750;
+    }
+    .payment-option input:checked + span { border-color: var(--cyan); color: var(--cyan); background: rgba(102,232,255,.08); }
+    .payment-option input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+    .submit-order { width: 100%; margin-top: 22px; }
+    .form-note { margin: 12px 0 0; color: #858aa7; font-size: 10px; line-height: 1.55; text-align: center; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .nav-links .nav-cta { padding: 9px 11px; }
+      .hero { padding: 76px 0 59px; }
+      .hero:after { right: -235px; top: -35px; }
+      .hero-notes { gap: 12px 18px; margin-top: 29px; }
+      .section-heading { display: block; }
+      .section-copy { margin-top: 10px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-card { min-height: 184px; padding: 15px; border-radius: 17px; }
+      .product-name { font-size: 15px; }
+      .product-price { font-size: 19px; }
+      .buy-button { min-height: 36px; padding-inline: 12px; }
+      .payment-panel { align-items: flex-start; flex-direction: column; gap: 20px; padding: 23px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav-links { gap: 10px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .product-grid { gap: 9px; }
+      .product-card { min-height: 181px; padding: 13px; }
+      .product-icon { width: 34px; height: 34px; }
+      .product-tag { font-size: 8px; }
+      .product-bottom { align-items: end; gap: 6px; }
+      .product-price { font-size: 17px; }
+      .buy-button { padding-inline: 10px; font-size: 10px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="JHOXX.STORE, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 9l-8 12.2L4 9l8-6.2Z" fill="currentColor"/><path d="m4 9 16 0M8 9l4 12.2L16 9l-4-6.2L8 9Z" stroke="#34718a" stroke-width="1.1"/></svg>
+        </span>
+        <span>JHOXX.STORE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#diamantes">Diamantes</a>
+        <a href="#pases">Pases</a>
+        <a href="#fragmentos">Fragmentos</a>
+        <a class="nav-cta" href="#pagos">Métodos de pago</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-content">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Tu tienda de Free Fire</div>
+        <h1>Sube de nivel.<br><span class="gradient-text">Juega a tu manera.</span></h1>
+        <p class="hero-copy">Bienvenido a JHOXX.STORE. Elige tus diamantes, pase o fragmentos y realiza tu pedido fácil y directamente por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#diamantes">Explorar productos <span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
+        </div>
+        <div class="hero-notes" aria-label="Información de compra">
+          <span><b class="check" aria-hidden="true">✓</b> Pedido directo por WhatsApp</span>
+          <span><b class="check" aria-hidden="true">✓</b> Pagos con Yape, PayPal y Prexpe</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog wrap" id="diamantes">
+      <div class="section-heading">
+        <div><div class="section-kicker">Elige tu recarga</div><h2>Paquetes de diamantes</h2></div>
+        <p class="section-copy">Selecciona el paquete que buscas y completa los datos para enviar tu pedido.</p>
+      </div>
+      <div class="product-grid" id="diamond-products" aria-label="Paquetes de diamantes"></div>
+
+      <div class="divider"></div>
+
+      <section id="pases">
+        <div class="section-heading">
+          <div><div class="section-kicker">Una opción para ti</div><h2>Pases</h2></div>
+        </div>
+        <div class="product-grid pass-grid" id="pass-products" aria-label="Pases disponibles"></div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section id="fragmentos">
+        <div class="section-heading">
+          <div><div class="section-kicker">Colecciona y mejora</div><h2>Fragmentos universales</h2></div>
+          <p class="section-copy">Paquetes disponibles para ayudarte a avanzar en tu colección.</p>
+        </div>
+        <div class="product-grid" id="fragment-products" aria-label="Paquetes de fragmentos universales"></div>
+      </section>
+    </section>
+
+    <section class="payments" id="pagos">
+      <div class="wrap payment-panel">
+        <div>
+          <div class="section-kicker">Paga a tu manera</div>
+          <h2>Métodos de pago</h2>
+          <p>Selecciona tu método al completar el pedido.</p>
+        </div>
+        <div class="payment-logos" aria-label="Yape, PayPal y Prexpe">
+          <span class="payment-logo yape"><b aria-hidden="true">Y</b>Yape</span>
+          <span class="payment-logo paypal"><b aria-hidden="true">P</b>PayPal</span>
+          <span class="payment-logo prexpe"><b aria-hidden="true">P</b>Prexpe</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> JHOXX.STORE</span>
+      <a class="footer-contact" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer">WhatsApp: +51 979 985 875</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer" aria-label="Contactar a JHOXX.STORE por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 11.7a8.1 8.1 0 0 1-12 7.1L3 20l1.2-5A8.1 8.1 0 1 1 20.1 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.1 1.4 1.9 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.8.6-.7-.1-1.6-.4-2.7-1.1-1.3-.8-2.3-2-2.8-2.7-.5-.8-.8-1.7-.8-2.3s.3-1.3.6-1.7Z" fill="currentColor"/></svg>
+  </a>
+
+  <dialog id="order-dialog" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div><div class="section-kicker">Pedido por WhatsApp</div><h2 id="modal-title">Completa tus datos</h2></div>
+      <button class="icon-button" type="button" id="close-dialog" aria-label="Cerrar formulario">✕</button>
+    </div>
+    <div class="order-summary" aria-live="polite">
+      <div class="summary-label">Resumen de tu pedido</div>
+      <div class="summary-row"><span id="summary-product"></span><strong id="summary-price"></strong></div>
+    </div>
+    <form class="order-form" id="order-form">
+      <label class="field" for="player-id">
+        <span class="field-label">ID de Free Fire</span>
+        <input id="player-id" name="playerId" type="text" inputmode="numeric" autocomplete="off" placeholder="Ingresa tu ID de jugador" required maxlength="30" pattern="[0-9]{5,30}" title="Ingresa un ID de jugador numérico (mínimo 5 dígitos).">
+      </label>
+      <label class="field" for="player-name">
+        <span class="field-label">Nombre del jugador <span class="optional">(opcional)</span></span>
+        <input id="player-name" name="playerName" type="text" autocomplete="nickname" placeholder="Tu nombre en el juego" maxlength="60">
+      </label>
+      <fieldset class="field" style="padding:0;border:0;margin-inline:0">
+        <legend class="field-label">Método de pago</legend>
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="payment" value="Yape" required><span>Yape</span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="PayPal"><span>PayPal</span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="Prexpe"><span>Prexpe</span></label>
+        </div>
+      </fieldset>
+      <button class="button button-primary submit-order" type="submit">Continuar a WhatsApp <span aria-hidden="true">↗</span></button>
+      <p class="form-note">WhatsApp se abrirá con tu pedido listo para enviar. No se realizará ningún pago desde esta página.</p>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const products = [
+        { id: "diamonds-110", category: "Diamantes", name: "110 diamantes", price: 2.90, group: "diamond" },
+        { id: "diamonds-341", category: "Diamantes", name: "341 diamantes", price: 8.00, group: "diamond" },
+        { id: "diamonds-572", category: "Diamantes", name: "572 diamantes", price: 13.00, group: "diamond" },
+        { id: "diamonds-1166", category: "Diamantes", name: "1,166 diamantes", price: 24.00, group: "diamond" },
+        { id: "diamonds-2400", category: "Diamantes", name: "2,400 diamantes", price: 44.00, group: "diamond" },
+        { id: "diamonds-6160", category: "Diamantes", name: "6,160 diamantes", price: 99.00, group: "diamond" },
+        { id: "pass", category: "Pases", name: "Pase", price: 5.00, group: "pass" },
+        { id: "fragments-300", category: "Fragmentos universales", name: "300 fragmentos", price: 35, group: "fragment" },
+        { id: "fragments-500", category: "Fragmentos universales", name: "500 fragmentos", price: 50, group: "fragment" },
+        { id: "fragments-800", category: "Fragmentos universales", name: "800 fragmentos", price: 75, group: "fragment" },
+        { id: "fragments-900", category: "Fragmentos universales", name: "900 fragmentos", price: 85, group: "fragment" },
+        { id: "fragments-1100", category: "Fragmentos universales", name: "1,100 fragmentos", price: 105, group: "fragment" },
+        { id: "fragments-1200", category: "Fragmentos universales", name: "1,200 fragmentos", price: 120, group: "fragment" },
+        { id: "fragments-1450", category: "Fragmentos universales", name: "1,450 fragmentos", price: 135, group: "fragment" }
+      ];
+
+      const icon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.8 8 6.1L12 21 4 8.9l8-6.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8.9h16M8 8.9l4 12.1 4-12.1-4-6.1-4 6.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+      const formatPrice = (price) => `S/${price.toFixed(2)}`;
+      const dialog = document.getElementById("order-dialog");
+      const form = document.getElementById("order-form");
+      let selectedProduct = null;
+
+      function renderProducts(group, containerId) {
+        const container = document.getElementById(containerId);
+        const fragment = document.createDocumentFragment();
+        products.filter((product) => product.group === group).forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+          card.innerHTML = `
+            <div class="product-top">
+              <span class="product-icon">${icon}</span>
+              <span class="product-tag">${product.category}</span>
+            </div>
+            <h3 class="product-name">${product.name}</h3>
+            <span class="product-detail">Recarga Free Fire</span>
+            <div class="product-bottom">
+              <span class="product-price">${formatPrice(product.price)} <small>PEN</small></span>
+              <button class="button button-primary buy-button" type="button" data-product="${product.id}">Comprar</button>
+            </div>`;
+          fragment.append(card);
+        });
+        container.append(fragment);
+      }
+
+      renderProducts("diamond", "diamond-products");
+      renderProducts("pass", "pass-products");
+      renderProducts("fragment", "fragment-products");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-product]");
+        if (!button) return;
+        selectedProduct = products.find((product) => product.id === button.dataset.product);
+        if (!selectedProduct) return;
+        document.getElementById("summary-product").textContent = `${selectedProduct.category} · ${selectedProduct.name}`;
+        document.getElementById("summary-price").textContent = `${formatPrice(selectedProduct.price)} PEN`;
+        form.reset();
+        dialog.showModal();
+        document.getElementById("player-id").focus();
+      });
+
+      document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!selectedProduct || !form.reportValidity()) return;
+
+        const data = new FormData(form);
+        const playerId = String(data.get("playerId")).trim();
+        const playerName = String(data.get("playerName")).trim();
+        const payment = String(data.get("payment"));
+        const message = [
+          "Hola, quiero realizar este pedido en JHOXX.STORE:",
+          `Producto: ${selectedProduct.category} - ${selectedProduct.name}`,
+          `Precio: ${formatPrice(selectedProduct.price)} PEN`,
+          `ID de Free Fire: ${playerId}`,
+          ...(playerName ? [`Nombre del jugador: ${playerName}`] : []),
+          `Método de pago: ${payment}`
+        ].join("\n");
+        const whatsappUrl = `https://wa.me/51979985875?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
