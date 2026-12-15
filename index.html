@@ -140,6 +140,13 @@
     .product-price { font-size: 21px; font-weight: 900; letter-spacing: -.045em; }
     .product-price small { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: 0; }
     .buy-button { min-height: 38px; padding: 0 14px; border-radius: 10px; font-size: 11px; }
+    .diamond-prices { display: grid; gap: 7px; margin-top: auto; padding-top: 16px; }
+    .diamond-price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .diamond-price-row span { color: #b6bad1; font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+    .diamond-price-row strong { color: var(--cyan); font-size: 14px; font-weight: 900; }
+    .diamond-price-row.unlimited strong { color: #c1a8ff; }
+    .product-bottom.diamond-bottom { margin-top: 0; padding-top: 13px; }
+    .diamond-bottom .buy-button { width: 100%; }
     .pass-grid { grid-template-columns: minmax(0, 1fr); }
     .pass-grid .product-card { min-height: 160px; }
     .pass-grid .product-bottom { max-width: 350px; }
@@ -200,6 +207,11 @@
     }
     .field input::placeholder { color: #6f738f; }
     .field input:focus, .field select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(102,232,255,.1); }
+    .diamond-method-options { display: grid; gap: 8px; }
+    .diamond-method-option span { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+    .diamond-method-option strong { color: var(--cyan); white-space: nowrap; }
+    .diamond-method-option input:checked + span strong { color: #a9f4ff; }
+    .method-note { margin: 8px 0 0; color: #a7abc4; font-size: 10px; line-height: 1.55; }
     .payment-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .payment-option { position: relative; }
     .payment-option input { position: absolute; opacity: 0; pointer-events: none; }
@@ -354,6 +366,20 @@
         <span class="field-label">Nombre del jugador <span class="optional">(opcional)</span></span>
         <input id="player-name" name="playerName" type="text" autocomplete="nickname" placeholder="Tu nombre en el juego" maxlength="60">
       </label>
+      <fieldset class="field" id="diamond-method-field" style="padding:0;border:0;margin-inline:0" hidden>
+        <legend class="field-label">Método de recarga de diamantes</legend>
+        <div class="diamond-method-options">
+          <label class="payment-option diamond-method-option">
+            <input type="radio" name="diamondMethod" value="economic" required>
+            <span><span>Económico</span><strong id="economic-method-price"></strong></span>
+          </label>
+          <label class="payment-option diamond-method-option">
+            <input type="radio" name="diamondMethod" value="unlimited" required>
+            <span><span>Ilimitado</span><strong id="unlimited-method-price"></strong></span>
+          </label>
+        </div>
+        <p class="method-note">El método económico solo está disponible para algunos ID. El vendedor confirmará la disponibilidad.</p>
+      </fieldset>
       <fieldset class="field" style="padding:0;border:0;margin-inline:0">
         <legend class="field-label">Método de pago</legend>
         <div class="payment-options">
@@ -372,12 +398,12 @@
       "use strict";
 
       const products = [
-        { id: "diamonds-110", category: "Diamantes", name: "110 diamantes", price: 3.50, group: "diamond" },
-        { id: "diamonds-341", category: "Diamantes", name: "341 diamantes", price: 10.50, group: "diamond" },
-        { id: "diamonds-572", category: "Diamantes", name: "572 diamantes", price: 16.00, group: "diamond" },
-        { id: "diamonds-1166", category: "Diamantes", name: "1,166 diamantes", price: 30.00, group: "diamond" },
-        { id: "diamonds-2400", category: "Diamantes", name: "2,400 diamantes", price: 57.00, group: "diamond" },
-        { id: "diamonds-6160", category: "Diamantes", name: "6,160 diamantes", price: 135.00, group: "diamond" },
+        { id: "diamonds-110", category: "Diamantes", name: "110 diamantes", economicPrice: 2.90, unlimitedPrice: 3.30, group: "diamond" },
+        { id: "diamonds-341", category: "Diamantes", name: "341 diamantes", economicPrice: 8.00, unlimitedPrice: 9.50, group: "diamond" },
+        { id: "diamonds-572", category: "Diamantes", name: "572 diamantes", economicPrice: 13.00, unlimitedPrice: 15.50, group: "diamond" },
+        { id: "diamonds-1166", category: "Diamantes", name: "1,166 diamantes", economicPrice: 24.00, unlimitedPrice: 28.50, group: "diamond" },
+        { id: "diamonds-2400", category: "Diamantes", name: "2,400 diamantes", economicPrice: 44.00, unlimitedPrice: 54.00, group: "diamond" },
+        { id: "diamonds-6160", category: "Diamantes", name: "6,160 diamantes", economicPrice: 99.00, unlimitedPrice: 129.00, group: "diamond" },
         { id: "pass", category: "Pases", name: "Pase", price: 5.00, group: "pass" },
         { id: "fragments-300", category: "Fragmentos universales", name: "300 fragmentos", price: 35, group: "fragment" },
         { id: "fragments-500", category: "Fragmentos universales", name: "500 fragmentos", price: 50, group: "fragment" },
@@ -393,6 +419,24 @@
       const dialog = document.getElementById("order-dialog");
       const form = document.getElementById("order-form");
       let selectedProduct = null;
+      const diamondMethodField = document.getElementById("diamond-method-field");
+
+      function getSelectedPrice() {
+        if (selectedProduct.group !== "diamond") return selectedProduct.price;
+        const method = new FormData(form).get("diamondMethod");
+        return method ? selectedProduct[`${method}Price`] : null;
+      }
+
+      function updateOrderSummary() {
+        if (!selectedProduct) return;
+        const method = new FormData(form).get("diamondMethod");
+        const methodLabel = method === "economic" ? "Método económico" : "Método ilimitado";
+        document.getElementById("summary-product").textContent =
+          `${selectedProduct.category} · ${selectedProduct.name}${selectedProduct.group === "diamond" && method ? ` · ${methodLabel}` : ""}`;
+        const price = getSelectedPrice();
+        document.getElementById("summary-price").textContent =
+          price === null ? "Elige método" : `${formatPrice(price)} PEN`;
+      }
 
       function renderProducts(group, containerId) {
         const container = document.getElementById(containerId);
@@ -400,15 +444,25 @@
         products.filter((product) => product.group === group).forEach((product) => {
           const card = document.createElement("article");
           card.className = "product-card";
+          const diamondPrices = product.group === "diamond"
+            ? `<div class="diamond-prices">
+                <div class="diamond-price-row"><span>ECONÓMICO*</span><strong>${formatPrice(product.economicPrice)}</strong></div>
+                <div class="diamond-price-row unlimited"><span>ILIMITADO</span><strong>${formatPrice(product.unlimitedPrice)}</strong></div>
+              </div>`
+            : "";
+          const standardPrice = product.group !== "diamond"
+            ? `<span class="product-price">${formatPrice(product.price)} <small>PEN</small></span>`
+            : "";
           card.innerHTML = `
             <div class="product-top">
               <span class="product-icon">${icon}</span>
               <span class="product-tag">${product.category}</span>
             </div>
             <h3 class="product-name">${product.name}</h3>
-            <span class="product-detail">Recarga Free Fire</span>
-            <div class="product-bottom">
-              <span class="product-price">${formatPrice(product.price)} <small>PEN</small></span>
+            <span class="product-detail">${product.group === "diamond" ? "*Sujeto a disponibilidad del ID" : "Recarga Free Fire"}</span>
+            ${diamondPrices}
+            <div class="product-bottom${product.group === "diamond" ? " diamond-bottom" : ""}">
+              ${standardPrice}
               <button class="button button-primary buy-button" type="button" data-product="${product.id}">Comprar</button>
             </div>`;
           fragment.append(card);
@@ -426,11 +480,19 @@
         if (!button) return;
         selectedProduct = products.find((product) => product.id === button.dataset.product);
         if (!selectedProduct) return;
-        document.getElementById("summary-product").textContent = `${selectedProduct.category} · ${selectedProduct.name}`;
-        document.getElementById("summary-price").textContent = `${formatPrice(selectedProduct.price)} PEN`;
         form.reset();
+        diamondMethodField.hidden = selectedProduct.group !== "diamond";
+        if (selectedProduct.group === "diamond") {
+          document.getElementById("economic-method-price").textContent = `${formatPrice(selectedProduct.economicPrice)} PEN`;
+          document.getElementById("unlimited-method-price").textContent = `${formatPrice(selectedProduct.unlimitedPrice)} PEN`;
+        }
+        updateOrderSummary();
         dialog.showModal();
         document.getElementById("player-id").focus();
+      });
+
+      form.addEventListener("change", (event) => {
+        if (event.target.name === "diamondMethod") updateOrderSummary();
       });
 
       document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
@@ -446,10 +508,13 @@
         const playerId = String(data.get("playerId")).trim();
         const playerName = String(data.get("playerName")).trim();
         const payment = String(data.get("payment"));
+        const diamondMethod = String(data.get("diamondMethod") || "");
+        const price = getSelectedPrice();
         const message = [
           "Hola, quiero realizar este pedido en JHOXX.STORE:",
           `Producto: ${selectedProduct.category} - ${selectedProduct.name}`,
-          `Precio: ${formatPrice(selectedProduct.price)} PEN`,
+          ...(selectedProduct.group === "diamond" ? [`Método de recarga: ${diamondMethod === "economic" ? "Económico (sujeto a disponibilidad del ID)" : "Ilimitado"}`] : []),
+          `Precio: ${formatPrice(price)} PEN`,
           `ID de Free Fire: ${playerId}`,
           ...(playerName ? [`Nombre del jugador: ${playerName}`] : []),
           `Método de pago: ${payment}`
