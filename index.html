@@ -259,6 +259,30 @@
     .payment-option input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
     .submit-order { width: 100%; margin-top: 22px; }
     .form-note { margin: 12px 0 0; color: #858aa7; font-size: 10px; line-height: 1.55; text-align: center; }
+    [hidden] { display: none !important; }
+    .yape-feature { margin-top: 12px; margin-bottom: 12px; padding: 28px clamp(18px, 4vw, 36px); border: 1px solid rgba(202,145,255,.32); border-radius: 22px; background: linear-gradient(120deg, rgba(47,20,81,.96), rgba(22,18,53,.96)); box-shadow: 0 14px 44px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.04); }
+    .yape-brand { display: flex; align-items: center; gap: 12px; }
+    .yape-logo, .checkout-yape-mark { display: grid; place-items: center; flex: 0 0 auto; border-radius: 15px; color: #fff; background: linear-gradient(145deg,#8b2be2,#6517bc); box-shadow: 0 6px 22px rgba(122,40,202,.3); font-weight: 950; }
+    .yape-logo { width: 52px; height: 52px; font-size: 27px; }
+    .yape-feature h2 { margin-top: 15px; font-size: clamp(24px,4vw,34px); }
+    .yape-lead { max-width: 650px; color: #d3cee4; font-size: 13px; line-height: 1.7; }
+    .yape-details { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+    .yape-details div, .yape-holder { display: grid; gap: 5px; }
+    .yape-details div span, .yape-holder span { color: #beb5d6; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .yape-details div strong { font-size: clamp(25px,5vw,39px); letter-spacing: -.04em; }
+    .yape-holder { margin-top: 18px; }
+    .yape-holder strong { font-size: clamp(19px,3vw,25px); letter-spacing: .03em; }
+    .yape-steps { display: grid; gap: 7px; padding-left: 20px; color: #ded8ef; font-size: 12px; line-height: 1.55; }
+    .checkout-yape { display: flex; align-items: center; gap: 13px; margin-top: 16px; padding: 14px; border: 1px solid rgba(202,145,255,.24); border-radius: 13px; background: rgba(91,36,140,.13); }
+    .checkout-yape-mark { width: 39px; height: 39px; border-radius: 11px; font-size: 20px; }
+    .checkout-yape div:last-child { display: grid; gap: 4px; }
+    .checkout-yape strong { font-size: 13px; }
+    .checkout-yape span { color: #c8c0db; font-size: 10px; }
+    .checkout-yape span b { color: #fff; font-size: 13px; }
+    .receipt-preview { display: block; max-width: min(100%,320px); max-height: 220px; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; object-fit: contain; background: #080a16; }
+    .customer-orders { display: grid; gap: 9px; margin-top: 15px; }
+    .customer-order { display: grid; gap: 5px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,10,26,.64); font-size: 12px; }
+    .customer-order strong { color: var(--cyan); }
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 560px); }
@@ -309,9 +333,9 @@
         <a href="#diamantes">Diamantes</a>
         <a href="#pases">Pases</a>
         <a href="#fragmentos">Fragmentos</a>
-        <a href="#seguimiento">Mi pedido</a>
+        <a href="#seguimiento">Pedidos</a>
         <a href="#administracion">Admin</a>
-        <a class="nav-cta" href="#pagos">Métodos de pago</a>
+        <a class="nav-cta" href="#yape-destacado">Pagar con Yape</a>
       </div>
     </nav>
   </header>
@@ -321,7 +345,7 @@
       <div class="wrap hero-content">
         <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Tu tienda de Free Fire</div>
         <h1>Sube de nivel.<br><span class="gradient-text">Juega a tu manera.</span></h1>
-        <p class="hero-copy">Bienvenido a JHOXX.STORE. Elige tus diamantes, pase o fragmentos y realiza tu pedido fácil y directamente por WhatsApp.</p>
+        <p class="hero-copy">Bienvenido a JHOXX.STORE. Recarga Free Fire con precios claros, pago Yape y seguimiento privado de tu pedido.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#diamantes">Explorar productos <span aria-hidden="true">↘</span></a>
           <a class="button button-quiet" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
@@ -333,12 +357,29 @@
       </div>
     </section>
 
+    <section class="wrap yape-feature" id="yape-destacado" aria-labelledby="yape-title">
+      <div class="yape-brand"><span class="yape-logo" aria-hidden="true">Y</span><span class="section-kicker">Pago seguro y verificado manualmente</span></div>
+      <h2 id="yape-title">Paga fácil con Yape</h2>
+      <p class="yape-lead">Envía el importe exacto de tu pedido. Revisaremos el pago en la cuenta antes de iniciar la recarga.</p>
+      <div class="yape-details">
+        <div><span>Número de Yape</span><strong id="yape-phone-display">+51 979 985 875</strong></div>
+        <button class="button button-quiet" id="copy-yape" type="button">Copiar número</button>
+      </div>
+      <div class="yape-holder"><span>Titular</span><strong>ELITA PERALTA</strong></div>
+      <ol class="yape-steps">
+        <li>Selecciona tu paquete de diamantes.</li>
+        <li>Yapea el importe exacto al número indicado.</li>
+        <li>Adjunta una foto legible del comprobante al crear el pedido.</li>
+      </ol>
+      <p class="method-note">Enviar una captura no confirma el pago. El administrador verificará el abono directamente en Yape.</p>
+    </section>
+
     <div class="wrap" id="store-message" role="status" aria-live="polite"></div>
 
     <section class="catalog wrap" id="diamantes">
       <div class="section-heading">
         <div><div class="section-kicker">Elige tu recarga</div><h2>Paquetes de diamantes</h2></div>
-        <p class="section-copy">Elige tu paquete, registra tu pedido y paga con Yape. Verificaremos el pago manualmente.</p>
+        <p class="section-copy">Elige tu paquete, registra tu pedido y paga con Yape. Precios en soles peruanos.</p>
       </div>
       <div class="product-grid" id="diamond-products" aria-label="Paquetes de diamantes"></div>
 
@@ -377,7 +418,8 @@
       <section id="seguimiento" class="service-panel">
         <div class="section-kicker">Consulta privada</div>
         <h2>Consultar mi pedido</h2>
-        <p class="section-copy">Ingresa el número de pedido y el token privado que recibiste al crearlo.</p>
+        <p class="section-copy">Consulta tus pedidos guardados en este dispositivo o introduce el código y token privado de otro pedido.</p>
+        <div id="customer-orders" class="customer-orders"></div>
         <form id="tracking-form" class="inline-form">
           <label class="field"><span class="field-label">Número de pedido</span><input name="orderNumber" required maxlength="20" placeholder="JHX-XXXXXXXXXX"></label>
           <label class="field"><span class="field-label">Token privado</span><input name="accessToken" required minlength="32" maxlength="128" autocomplete="off"></label>
@@ -407,12 +449,14 @@
             <select id="admin-status-filter" aria-label="Filtrar por estado">
               <option value="">Todos los estados</option>
               <option value="payment_pending">Pago pendiente</option>
+              <option value="payment_verification">Pago por verificar</option>
               <option value="payment_confirmed">Pago confirmado</option>
               <option value="recharge_in_progress">Recarga en proceso</option>
               <option value="completed">Completados</option>
               <option value="rejected">Rechazados</option>
               <option value="refunded">Reembolsados</option>
             </select>
+            <input id="admin-date-filter" type="date" aria-label="Filtrar por fecha">
             <button type="button" class="button button-quiet" id="admin-refresh">Actualizar pedidos</button>
           </div>
           <div id="admin-orders" class="admin-orders"></div>
@@ -464,27 +508,28 @@
         <span class="field-label">Confirma tu ID de Free Fire</span>
         <input id="confirm-player-id" name="confirmPlayerId" type="text" inputmode="numeric" autocomplete="off" placeholder="Escribe de nuevo tu ID" required maxlength="30" pattern="[0-9]{5,30}">
       </label>
-      <fieldset class="field" id="diamond-method-field" style="padding:0;border:0;margin-inline:0" hidden>
-        <legend class="field-label">Método de recarga de diamantes</legend>
-        <div class="diamond-method-options">
-          <label class="payment-option diamond-method-option">
-            <input type="radio" name="diamondMethod" value="economic" required>
-            <span><span>Económico</span><strong id="economic-method-price"></strong></span>
-          </label>
-          <label class="payment-option diamond-method-option">
-            <input type="radio" name="diamondMethod" value="unlimited" required>
-            <span><span>Ilimitado</span><strong id="unlimited-method-price"></strong></span>
-          </label>
-        </div>
-        <p class="method-note">El método económico solo está disponible para algunos ID. El vendedor confirmará la disponibilidad.</p>
-      </fieldset>
-      <p class="form-note">El precio se valida en la base de datos. El pedido no se considera pagado hasta la verificación manual.</p>
+      <div class="checkout-yape">
+        <div class="checkout-yape-mark" aria-hidden="true">Y</div>
+        <div><strong>Yape · +51 979 985 875</strong><span>Titular: ELITA PERALTA</span><span>Importe exacto: <b id="checkout-yape-price">Elige método</b></span></div>
+      </div>
+      <input type="hidden" name="diamondMethod" value="unlimited">
+      <label class="field" for="transaction-number">
+        <span class="field-label">Número de operación <span class="optional">(si aparece)</span></span>
+        <input id="transaction-number" name="transactionNumber" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <label class="field" for="order-receipt">
+        <span class="field-label">Comprobante de pago <span aria-hidden="true">*</span></span>
+        <input id="order-receipt" name="receipt" type="file" accept="image/jpeg,image/png,image/webp" required>
+      </label>
+      <img id="receipt-preview" class="receipt-preview" alt="Vista previa del comprobante" hidden>
+      <p class="form-note">Formatos JPG, PNG o WebP; máximo 3 MB. El pago no se confirma automáticamente y será verificado manualmente.</p>
       <button class="button button-primary submit-order" type="submit">Crear pedido</button>
     </form>
     <section id="order-created" class="order-created" hidden>
-      <p class="success-note">Pedido recibido. El pago está pendiente de verificación.</p>
+      <p id="order-created-status" class="success-note">Pedido recibido. El pago está pendiente de verificación.</p>
       <div class="order-token-box"><span>Número de pedido</span><strong id="created-order-number"></strong><span>Token privado para consultar tu pedido</span><code id="created-order-token"></code></div>
       <p id="yape-instructions"></p>
+      <a class="button button-quiet" id="order-whatsapp" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer">Enviar código por WhatsApp</a>
       <form id="receipt-form">
         <label class="field"><span class="field-label">Comprobante (JPG, PNG o WebP; máximo 3 MB)</span><input name="receipt" type="file" accept="image/jpeg,image/png,image/webp" required></label>
         <label class="field"><span class="field-label">Número de operación <span class="optional">(si aparece)</span></span><input name="transactionNumber" maxlength="80"></label>
@@ -503,10 +548,19 @@
       const SUPABASE_KEY = "sb_publishable_RsLzAk8pkp33Oiw1zIpYVA_OVD9Yj7n";
       const API = `${SUPABASE_URL}/rest/v1`;
       const DEFAULT_YAPE_PHONE = "51979985875";
+      const EXPECTED_DIAMOND_PRICES = {
+        "diamonds-110": 3.30,
+        "diamonds-341": 9.50,
+        "diamonds-572": 15.50,
+        "diamonds-1166": 28.50,
+        "diamonds-2400": 53.00,
+        "diamonds-6160": 128.00
+      };
       const icon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.8 8 6.1L12 21 4 8.9l8-6.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8.9h16M8 8.9l4 12.1 4-12.1-4-6.1-4 6.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
       const stateLabels = {
-        payment_pending: "Pago pendiente de verificación",
-        payment_confirmed: "Recarga pendiente",
+        payment_pending: "Pendiente de pago",
+        payment_verification: "Pago por verificar",
+        payment_confirmed: "Pago confirmado",
         recharge_in_progress: "Recarga en proceso",
         completed: "Recarga realizada con éxito",
         rejected: "Pedido rechazado",
@@ -527,7 +581,6 @@
       const dialog = document.getElementById("order-dialog");
       const orderForm = document.getElementById("order-form");
       const createdPanel = document.getElementById("order-created");
-      const diamondMethodField = document.getElementById("diamond-method-field");
       const formatPrice = (price) => `S/${Number(price).toFixed(2)}`;
 
       async function api(path, options = {}, token = SUPABASE_KEY) {
@@ -595,20 +648,15 @@
           if (group === "diamond") {
             const priceList = document.createElement("div");
             priceList.className = "diamond-prices";
-            [
-              ["ECONÓMICO*", product.economic_price, ""],
-              ["ILIMITADO", product.unlimited_price, "unlimited"]
-            ].forEach(([label, amount, extraClass]) => {
-              const row = document.createElement("div");
-              row.className = `diamond-price-row ${extraClass}`.trim();
-              const labelElement = document.createElement("span");
-              labelElement.textContent = label;
-              const priceElement = document.createElement("strong");
-              priceElement.textContent = formatPrice(amount);
-              row.append(labelElement, priceElement);
-              priceList.append(row);
-            });
-            card.append(top, name, detail, priceList);
+            const row = document.createElement("div");
+            row.className = "diamond-price-row unlimited";
+            const labelElement = document.createElement("span");
+            labelElement.textContent = "PRECIO";
+            const priceElement = document.createElement("strong");
+            priceElement.textContent = formatPrice(product.unlimited_price);
+            row.append(labelElement, priceElement);
+            priceList.append(row);
+            card.append(top, name, priceList);
           } else {
             const price = document.createElement("span");
             price.className = "product-price";
@@ -632,13 +680,27 @@
         try {
           const [productRows, settingsRows] = await Promise.all([
             api("/products?select=id,name,category,diamonds,fixed_price,economic_price,unlimited_price,active,available&active=eq.true&available=eq.true&order=category,diamonds.nullslast"),
-            api("/store_settings?select=maintenance_enabled,maintenance_message,yape_phone,pending_order_limit&id=eq.1")
+            api("/store_settings?select=maintenance_enabled,maintenance_message,yape_phone,pending_order_limit,support_whatsapp&id=eq.1")
           ]);
           if (!Array.isArray(productRows) || !Array.isArray(settingsRows) || !settingsRows[0]) {
             throw new Error("Supabase no devolvió el catálogo o la configuración esperados.");
           }
+          const databaseDiamondPrices = Object.fromEntries(productRows
+            .filter((product) => Object.prototype.hasOwnProperty.call(EXPECTED_DIAMOND_PRICES, product.id))
+            .map((product) => [product.id, Number(product.unlimited_price)]));
+          const pricesReady = Object.entries(EXPECTED_DIAMOND_PRICES).every(([id, price]) =>
+            databaseDiamondPrices[id] === price &&
+            Number(productRows.find((product) => product.id === id)?.economic_price) === price
+          );
+          if (!pricesReady) {
+            products = [];
+            Object.values(containers).forEach((id) => document.getElementById(id).replaceChildren());
+            showMessage("store-message", "Los precios nuevos aún no se han aplicado en Supabase. No realices pagos. Ejecuta el script de actualización de precios indicado por la tienda.", "error");
+            return;
+          }
           products = productRows;
           settings = { ...settings, ...settingsRows[0] };
+          showMessage("store-message", "");
           const settingsForm = document.getElementById("settings-form");
           settingsForm.elements.yapePhone.value = settings.yape_phone || DEFAULT_YAPE_PHONE;
           settingsForm.elements.pendingLimit.value = settings.pending_order_limit;
@@ -647,6 +709,8 @@
           if (settings.maintenance_enabled) {
             showMessage("store-message", settings.maintenance_message || "La tienda está temporalmente en mantenimiento.");
           }
+          const yapePhone = String(settings.yape_phone || DEFAULT_YAPE_PHONE).replace(/\D/g, "");
+          document.getElementById("yape-phone-display").textContent = `+${yapePhone.slice(0, 2)} ${yapePhone.slice(2, 5)} ${yapePhone.slice(5, 8)} ${yapePhone.slice(8)}`;
         } catch (error) {
           showMessage("store-message", `No se pudo conectar con la tienda. No realices pagos hasta que carguen los productos. Detalle: ${error.message}`, "error");
         }
@@ -655,17 +719,15 @@
       function getSelectedPrice() {
         if (!selectedProduct) return null;
         if (selectedProduct.category !== "Diamantes") return Number(selectedProduct.fixed_price);
-        const method = new FormData(orderForm).get("diamondMethod");
-        return method ? Number(selectedProduct[`${method}_price`]) : null;
+        return Number(selectedProduct.unlimited_price);
       }
 
       function updateOrderSummary() {
         if (!selectedProduct) return;
-        const method = new FormData(orderForm).get("diamondMethod");
-        const methodLabel = method === "economic" ? " · Económico" : method === "unlimited" ? " · Ilimitado" : "";
-        document.getElementById("summary-product").textContent = `${selectedProduct.category} · ${selectedProduct.name}${methodLabel}`;
+        document.getElementById("summary-product").textContent = `${selectedProduct.category} · ${selectedProduct.name}`;
         const price = getSelectedPrice();
         document.getElementById("summary-price").textContent = price === null ? "Elige método" : `${formatPrice(price)} PEN`;
+        document.getElementById("checkout-yape-price").textContent = price === null ? "Elige método" : `${formatPrice(price)} PEN`;
       }
 
       function makeAccessToken() {
@@ -689,11 +751,114 @@
       function setOrderYapeDetails(phone, price) {
         const formattedPhone = phone.startsWith("51") ? `+${phone}` : phone;
         document.getElementById("yape-instructions").textContent =
-          `Yapea exactamente ${formatPrice(price)} al ${formattedPhone}. El pago quedará pendiente hasta que el administrador lo verifique manualmente.`;
+          `Yapea exactamente ${formatPrice(price)} al ${formattedPhone}, titular ELITA PERALTA. El pago quedará pendiente hasta que el administrador lo verifique manualmente.`;
+      }
+
+      function saveCustomerOrder(order) {
+        const key = "jhoxx-customer-orders";
+        const existing = JSON.parse(localStorage.getItem(key) || "[]");
+        const next = existing.filter((item) => item.orderNumber !== order.orderNumber);
+        next.unshift(order);
+        localStorage.setItem(key, JSON.stringify(next.slice(0, 50)));
+      }
+
+      async function renderCustomerOrders() {
+        const root = document.getElementById("customer-orders");
+        const orders = JSON.parse(localStorage.getItem("jhoxx-customer-orders") || "[]");
+        root.replaceChildren();
+        for (const order of orders) {
+          const card = document.createElement("article");
+          card.className = "customer-order";
+          const title = document.createElement("strong");
+          title.textContent = order.orderNumber;
+          const details = document.createElement("span");
+          details.textContent = `${order.productName} · ID ${order.playerId} · ${formatPrice(order.price)} · ${new Date(order.createdAt).toLocaleString("es-PE")}`;
+          const status = document.createElement("span");
+          status.textContent = "Consultando estado…";
+          card.append(title, details, status);
+          root.append(card);
+          try {
+            const rows = await api("/rpc/get_public_order_status", {
+              method: "POST",
+              body: { p_order_number: order.orderNumber, p_access_token: order.accessToken }
+            });
+            status.textContent = rows?.[0] ? `Estado: ${stateLabels[rows[0].status] || rows[0].status}` : "No se pudo consultar el estado.";
+          } catch {
+            status.textContent = "No se pudo actualizar el estado. Intenta de nuevo.";
+          }
+          const token = document.createElement("code");
+          token.textContent = `Token privado: ${order.accessToken}`;
+          card.append(token);
+          const proof = document.createElement("span");
+          proof.textContent = order.hasReceipt ? "Comprobante enviado" : "Falta adjuntar el comprobante";
+          card.append(proof);
+        }
+      }
+
+      async function uploadReceipt(order, file, transactionNumber) {
+        const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+        const path = `${order.orderNumber}/${order.accessToken}/receipt.${extension}`;
+        if (!order.receiptUploaded) {
+          const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/order-receipts/${path.split("/").map(encodeURIComponent).join("/")}`, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              "Content-Type": file.type,
+              "x-upsert": "false"
+            },
+            body: file
+          });
+          if (!uploadResponse.ok) {
+            const responseText = await uploadResponse.text();
+            throw new Error(responseText || `Error HTTP ${uploadResponse.status}`);
+          }
+          order.receiptUploaded = true;
+        }
+        await api("/rpc/attach_order_receipt", {
+          method: "POST",
+          body: {
+            p_order_number: order.orderNumber,
+            p_access_token: order.accessToken,
+            p_object_path: path,
+            p_transaction_number: transactionNumber || null
+          }
+        });
+        order.hasReceipt = true;
+        saveCustomerOrder(order);
       }
 
       document.getElementById("year").textContent = new Date().getFullYear();
       loadStore();
+      renderCustomerOrders();
+      document.getElementById("copy-yape").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        try {
+          await navigator.clipboard.writeText(settings.yape_phone || DEFAULT_YAPE_PHONE);
+          button.textContent = "Número copiado";
+          window.setTimeout(() => { button.textContent = "Copiar número"; }, 1800);
+        } catch {
+          showMessage("store-message", "No se pudo copiar automáticamente. Selecciona el número de Yape y cópialo.", "error");
+        }
+      });
+
+      document.getElementById("order-receipt").addEventListener("change", (event) => {
+        const file = event.target.files?.[0];
+        const preview = document.getElementById("receipt-preview");
+        if (!file) {
+          preview.hidden = true;
+          preview.removeAttribute("src");
+          return;
+        }
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+          event.target.value = "";
+          preview.hidden = true;
+          showMessage("store-message", "El comprobante debe ser JPG, PNG o WebP y pesar máximo 3 MB.", "error");
+          return;
+        }
+        preview.src = URL.createObjectURL(file);
+        preview.hidden = false;
+      });
 
       document.addEventListener("click", (event) => {
         const button = event.target.closest("[data-product]");
@@ -704,14 +869,8 @@
         orderForm.hidden = false;
         createdPanel.hidden = true;
         document.getElementById("receipt-message").textContent = "";
-        diamondMethodField.hidden = selectedProduct.category !== "Diamantes";
-        diamondMethodField.querySelectorAll('input[name="diamondMethod"]').forEach((input) => {
-          input.required = selectedProduct.category === "Diamantes";
-        });
-        if (selectedProduct.category === "Diamantes") {
-          document.getElementById("economic-method-price").textContent = `${formatPrice(selectedProduct.economic_price)} PEN`;
-          document.getElementById("unlimited-method-price").textContent = `${formatPrice(selectedProduct.unlimited_price)} PEN`;
-        }
+        document.getElementById("receipt-form").hidden = false;
+        document.getElementById("receipt-preview").hidden = true;
         updateOrderSummary();
         dialog.showModal();
         document.getElementById("player-id").focus();
@@ -733,12 +892,18 @@
         const data = new FormData(orderForm);
         const playerId = String(data.get("playerId")).trim();
         const confirmedId = String(data.get("confirmPlayerId")).trim();
+        const file = data.get("receipt");
+        const transactionNumber = String(data.get("transactionNumber") || "").trim();
         if (playerId !== confirmedId) {
           showMessage("store-message", "Los ID ingresados no coinciden. Verifícalos e inténtalo otra vez.", "error");
           document.getElementById("confirm-player-id").focus();
           return;
         }
-        const method = selectedProduct.category === "Diamantes" ? String(data.get("diamondMethod")) : null;
+        if (!(file instanceof File) || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+          showMessage("store-message", "Adjunta un comprobante JPG, PNG o WebP de máximo 3 MB antes de crear el pedido.", "error");
+          return;
+        }
+        const method = selectedProduct.category === "Diamantes" ? "unlimited" : null;
         const token = makeAccessToken();
         setBusy(orderForm, true, "Creando pedido…");
         try {
@@ -761,16 +926,39 @@
           activeOrder = {
             orderNumber: created.order_number,
             accessToken: created.access_token,
-            price
+            price,
+            productName: selectedProduct.name,
+            playerId,
+            customerName: String(data.get("customerName")).trim(),
+            createdAt: new Date().toISOString(),
+            hasReceipt: false
           };
-          sessionStorage.setItem(`jhoxx-order-${created.order_number}`, created.access_token);
+          saveCustomerOrder(activeOrder);
           orderForm.hidden = true;
           createdPanel.hidden = false;
           document.getElementById("created-order-number").textContent = created.order_number;
           document.getElementById("created-order-token").textContent = created.access_token;
           setOrderYapeDetails(settings.yape_phone || DEFAULT_YAPE_PHONE, price);
+          document.getElementById("order-created-status").textContent = "Pedido recibido. Subiendo el comprobante para revisión manual.";
+          const message = `Hola, registré el pedido ${created.order_number} en JHOXX.STORE. Producto: ${selectedProduct.name}. ID: ${playerId}. Precio: ${formatPrice(price)}.`;
+          document.getElementById("order-whatsapp").href = `https://wa.me/${settings.support_whatsapp || DEFAULT_YAPE_PHONE}?text=${encodeURIComponent(message)}`;
+          await uploadReceipt(activeOrder, file, transactionNumber);
+          document.getElementById("order-created-status").textContent = "Pedido y comprobante recibidos. Estado: pago por verificar; la captura no confirma el pago.";
+          document.getElementById("receipt-form").hidden = true;
+          showMessage("receipt-message", "Comprobante privado recibido. El pago sigue pendiente de verificación manual.", "success");
+          await renderCustomerOrders();
         } catch (error) {
-          showMessage("store-message", `No se pudo crear el pedido: ${error.message}`, "error");
+          if (activeOrder) {
+            orderForm.hidden = true;
+            createdPanel.hidden = false;
+            document.getElementById("created-order-number").textContent = activeOrder.orderNumber;
+            document.getElementById("created-order-token").textContent = activeOrder.accessToken;
+            setOrderYapeDetails(settings.yape_phone || DEFAULT_YAPE_PHONE, activeOrder.price);
+            document.getElementById("order-created-status").textContent = "Pedido creado, pero no se pudo terminar de adjuntar el comprobante. Intenta subirlo abajo; no pagues otra vez.";
+            showMessage("receipt-message", `No se completó el envío del comprobante: ${error.message}`, "error");
+          } else {
+            showMessage("store-message", `No se pudo crear el pedido: ${error.message}`, "error");
+          }
         } finally {
           setBusy(orderForm, false);
         }
@@ -787,33 +975,12 @@
           return;
         }
         const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
-        const path = `${activeOrder.orderNumber}/${activeOrder.accessToken}/receipt.${extension}`;
         setBusy(form, true, "Subiendo comprobante…");
         try {
-          const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/order-receipts/${path.split("/").map(encodeURIComponent).join("/")}`, {
-            method: "POST",
-            headers: {
-              apikey: SUPABASE_KEY,
-              Authorization: `Bearer ${SUPABASE_KEY}`,
-              "Content-Type": file.type,
-              "x-upsert": "false"
-            },
-            body: file
-          });
-          if (!uploadResponse.ok) {
-            const responseText = await uploadResponse.text();
-            throw new Error(responseText || `Error HTTP ${uploadResponse.status}`);
-          }
-          await api("/rpc/attach_order_receipt", {
-            method: "POST",
-            body: {
-              p_order_number: activeOrder.orderNumber,
-              p_access_token: activeOrder.accessToken,
-              p_object_path: path,
-              p_transaction_number: String(data.get("transactionNumber") || "").trim() || null
-            }
-          });
+          await uploadReceipt(activeOrder, file, String(data.get("transactionNumber") || "").trim());
           showMessage("receipt-message", "Comprobante recibido. El pago sigue pendiente de verificación manual.", "success");
+          document.getElementById("receipt-form").hidden = true;
+          await renderCustomerOrders();
           form.reset();
         } catch (error) {
           showMessage("receipt-message", `No se pudo registrar el comprobante: ${error.message}`, "error");
@@ -839,7 +1006,7 @@
           if (!Array.isArray(rows) || !rows[0]) throw new Error("No encontramos ese pedido. Revisa el número y el token privado.");
           const order = rows[0];
           const timestamp = new Date(order.updated_at).toLocaleString("es-PE");
-          showMessage("tracking-result", `Pedido ${order.order_number}: ${stateLabels[order.status] || order.status}. Última actualización: ${timestamp}.${order.rejection_reason ? ` Motivo: ${order.rejection_reason}` : ""}`, "success");
+          showMessage("tracking-result", `Pedido ${order.order_number}: ${stateLabels[order.status] || order.status}. ID ${order.player_id} · ${order.product_name} · ${formatPrice(order.unit_price)}. Última actualización: ${timestamp}.${order.rejection_reason ? ` Motivo: ${order.rejection_reason}` : ""}${order.receipt_path ? " Comprobante recibido." : ""}`, "success");
         } catch (error) {
           showMessage("tracking-result", error.message, "error");
         }
@@ -898,8 +1065,10 @@
         const query = document.getElementById("admin-search").value.trim().toLowerCase();
         const status = document.getElementById("admin-status-filter").value;
         const list = adminOrders.filter((order) => {
-          const matchesQuery = !query || [order.order_number, order.customer_name, order.player_id, order.product_name].some((value) => String(value || "").toLowerCase().includes(query));
-          return matchesQuery && (!status || order.status === status);
+            const matchesQuery = !query || [order.order_number, order.customer_name, order.player_id, order.product_name, order.created_at].some((value) => String(value || "").toLowerCase().includes(query));
+            const date = document.getElementById("admin-date-filter").value;
+            return matchesQuery && (!status || order.status === status) &&
+              (!date || String(order.created_at).slice(0, 10) === date);
         });
         const root = document.getElementById("admin-orders");
         root.replaceChildren();
@@ -911,7 +1080,7 @@
           title.textContent = `${order.order_number} · ${stateLabels[order.status] || order.status}`;
           header.append(title);
           const details = document.createElement("p");
-          details.textContent = `${order.customer_name} · ID ${order.player_id} · ${order.product_name}${order.diamond_method ? ` (${order.diamond_method})` : ""} · ${formatPrice(order.unit_price)} · ${new Date(order.created_at).toLocaleString("es-PE")}`;
+          details.textContent = `${order.customer_name} · ID ${order.player_id} · ${order.product_name} · ${formatPrice(order.unit_price)} · ${new Date(order.created_at).toLocaleString("es-PE")}`;
           card.append(header, details);
           if (order.transaction_number) {
             const transaction = document.createElement("p");
@@ -921,7 +1090,7 @@
           const actions = document.createElement("div");
           actions.className = "admin-order-actions";
           if (order.receipt_path) addAdminButton(actions, "Ver comprobante", () => viewPrivateFile("order-receipts", order.receipt_path));
-          if (order.status === "payment_pending") {
+          if (["payment_pending", "payment_verification"].includes(order.status)) {
             addAdminButton(actions, "Confirmar pago", () => adminAction("admin_set_payment_status", { p_order_number: order.order_number, p_approved: true, p_rejection_reason: null }));
             addAdminButton(actions, "Rechazar pago", async () => {
               const reason = prompt("Escribe el motivo del rechazo:");
@@ -954,8 +1123,34 @@
               });
             }, "danger");
           }
-          const notification = adminOrders.find((row) => row.id === order.id);
-          if (notification?.receipt_path && order.status === "payment_pending") {
+          const statusSelect = document.createElement("select");
+          statusSelect.setAttribute("aria-label", `Cambiar estado de ${order.order_number}`);
+          [
+            ["payment_pending", "Pendiente de pago"],
+            ["payment_verification", "Pago por verificar"],
+            ["payment_confirmed", "Pago confirmado"],
+            ["recharge_in_progress", "En proceso"],
+            ["completed", "Completado"],
+            ["rejected", "Rechazado"],
+            ["refunded", "Reembolsado"]
+          ].forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            option.selected = value === order.status;
+            statusSelect.append(option);
+          });
+          actions.append(statusSelect);
+          addAdminButton(actions, "Guardar estado", async () => {
+            const reason = statusSelect.value === "rejected" ? prompt("Motivo del rechazo:") : null;
+            if (statusSelect.value === "rejected" && !reason?.trim()) return;
+            await adminAction("admin_update_order_status", {
+              p_order_number: order.order_number,
+              p_status: statusSelect.value,
+              p_rejection_reason: reason?.trim() || null
+            });
+          });
+          if (order.receipt_path && ["payment_pending", "payment_verification"].includes(order.status)) {
             addAdminButton(actions, "Avisar por WhatsApp", () => {
               const message = `Pedido ${order.order_number}: ${order.customer_name}, ID ${order.player_id}, ${order.product_name}, ${formatPrice(order.unit_price)}. Revisar comprobante y verificar Yape.`;
               window.open(`https://wa.me/${settings.support_whatsapp || DEFAULT_YAPE_PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
@@ -1052,6 +1247,7 @@
       });
       document.getElementById("admin-search").addEventListener("input", renderAdmin);
       document.getElementById("admin-status-filter").addEventListener("change", renderAdmin);
+      document.getElementById("admin-date-filter").addEventListener("change", renderAdmin);
 
       document.getElementById("settings-form").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -1078,7 +1274,16 @@
       document.getElementById("tracking-form").addEventListener("input", (event) => {
         const form = event.currentTarget;
         const token = form.elements.accessToken.value.trim();
-        if (token.length >= 32) sessionStorage.setItem(`jhoxx-order-${form.elements.orderNumber.value.trim()}`, token);
+        if (token.length >= 32) {
+          const key = "jhoxx-customer-orders";
+          const existing = JSON.parse(localStorage.getItem(key) || "[]");
+          const orderNumber = form.elements.orderNumber.value.trim();
+          const found = existing.find((item) => item.orderNumber === orderNumber);
+          if (found) {
+            found.accessToken = token;
+            localStorage.setItem(key, JSON.stringify(existing));
+          }
+        }
       });
 
       // Terms are presented without claiming automatic payment verification.
