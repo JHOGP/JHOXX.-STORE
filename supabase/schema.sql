@@ -476,7 +476,7 @@ with check (public.is_store_admin());
 
 drop policy if exists "Public can read active products" on public.products;
 create policy "Public can read active products" on public.products
-for select to anon, authenticated using (active and available or public.is_store_admin());
+for select to anon, authenticated using (active and available);
 drop policy if exists "Admins manage products" on public.products;
 create policy "Admins manage products" on public.products
 for all to authenticated using (public.is_store_admin())
