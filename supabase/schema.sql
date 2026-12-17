@@ -44,12 +44,12 @@ create table if not exists public.products (
 insert into public.products
   (id, name, category, diamonds, economic_price, unlimited_price)
 values
-  ('diamonds-110', '110 diamantes', 'Diamantes', 110, 2.90, 3.30),
-  ('diamonds-341', '341 diamantes', 'Diamantes', 341, 8.00, 9.50),
-  ('diamonds-572', '572 diamantes', 'Diamantes', 572, 13.00, 15.50),
-  ('diamonds-1166', '1,166 diamantes', 'Diamantes', 1166, 24.00, 28.50),
-  ('diamonds-2400', '2,400 diamantes', 'Diamantes', 2400, 44.00, 54.00),
-  ('diamonds-6160', '6,160 diamantes', 'Diamantes', 6160, 99.00, 129.00)
+  ('diamonds-110', '110 diamantes', 'Diamantes', 110, 3.30, 3.30),
+  ('diamonds-341', '341 diamantes', 'Diamantes', 341, 9.50, 9.50),
+  ('diamonds-572', '572 diamantes', 'Diamantes', 572, 15.50, 15.50),
+  ('diamonds-1166', '1,166 diamantes', 'Diamantes', 1166, 28.50, 28.50),
+  ('diamonds-2400', '2,400 diamantes', 'Diamantes', 2400, 53.00, 53.00),
+  ('diamonds-6160', '6,160 diamantes', 'Diamantes', 6160, 128.00, 128.00)
 on conflict (id) do update set
   name = excluded.name,
   category = excluded.category,
