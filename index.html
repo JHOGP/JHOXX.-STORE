@@ -171,6 +171,42 @@
     .paypal b { color: #fff; background: #1769aa; font-style: italic; }
     .prexpe b { color: #111; background: #8dff8d; }
 
+    .service-sections { display: grid; gap: 20px; padding: 5px 0 80px; }
+    .service-panel { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(15,17,37,.9); }
+    .service-panel h2 { font-size: 25px; }
+    .inline-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; gap: 12px; margin-top: 20px; }
+    .inline-form .field { margin: 0; }
+    .inline-form .button { min-height: 47px; }
+    #store-message:empty, #admin-message:empty, #settings-message:empty, #tracking-result:empty, #receipt-message:empty { display: none; }
+    .notice { margin: 16px 0; padding: 13px 15px; border: 1px solid rgba(102,232,255,.25); border-radius: 12px; color: #dceeff; background: rgba(34,112,150,.13); font-size: 13px; line-height: 1.6; }
+    .notice.error { border-color: rgba(255,111,125,.3); color: #ffd9df; background: rgba(145,38,61,.15); }
+    .notice.success, .success-note { border-color: rgba(74,222,128,.25); color: #c9ffdb; background: rgba(25,112,65,.14); }
+    .order-created { padding: 0 24px 24px; }
+    .success-note { padding: 12px; border: 1px solid rgba(74,222,128,.25); border-radius: 11px; font-size: 13px; }
+    .order-token-box { display: grid; gap: 7px; margin: 14px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #0c0e20; }
+    .order-token-box span { color: var(--muted); font-size: 10px; }
+    .order-token-box strong { color: var(--cyan); font-size: 16px; }
+    .order-token-box code { overflow-wrap: anywhere; color: #dfd6ff; font-size: 11px; user-select: all; }
+    #yape-instructions { padding: 12px; border-radius: 10px; color: #eeeaff; background: rgba(146,114,255,.1); font-size: 12px; line-height: 1.6; }
+    .admin-heading, .admin-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .admin-heading h3, .admin-settings h3 { margin: 0; }
+    .admin-tools input, .admin-tools select { min-height: 42px; min-width: 180px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: #0c0e20; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; margin-top: 16px; }
+    .admin-stat { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .admin-stat span { display: block; color: var(--muted); font-size: 10px; }
+    .admin-stat strong { display: block; margin-top: 5px; font-size: 17px; }
+    .admin-orders { display: grid; gap: 10px; margin-top: 14px; }
+    .admin-order { padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8,10,26,.7); }
+    .admin-order header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .admin-order h4 { margin: 0; font-size: 14px; }
+    .admin-order p { margin: 7px 0; color: #c1c4d6; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+    .admin-order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .admin-order-actions .button { min-height: 36px; padding-inline: 11px; font-size: 10px; }
+    .admin-order-actions .danger { border-color: rgba(255,111,125,.35); color: #ffabb7; }
+    .admin-settings { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .maintenance-toggle { display: flex; align-items: center; gap: 9px; min-height: 45px; color: var(--text); font-size: 12px; }
+    .terms { color: var(--muted); font-size: 11px; line-height: 1.7; }
+
     footer { border-top: 1px solid rgba(255,255,255,.07); padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 11px; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .footer-contact { color: var(--cyan); font-weight: 750; }
@@ -272,6 +308,8 @@
         <a href="#diamantes">Diamantes</a>
         <a href="#pases">Pases</a>
         <a href="#fragmentos">Fragmentos</a>
+        <a href="#seguimiento">Mi pedido</a>
+        <a href="#administracion">Admin</a>
         <a class="nav-cta" href="#pagos">Métodos de pago</a>
       </div>
     </nav>
@@ -288,16 +326,18 @@
           <a class="button button-quiet" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
         </div>
         <div class="hero-notes" aria-label="Información de compra">
-          <span><b class="check" aria-hidden="true">✓</b> Pedido directo por WhatsApp</span>
-          <span><b class="check" aria-hidden="true">✓</b> Pagos con Yape, PayPal y Prexpe</span>
+          <span><b class="check" aria-hidden="true">✓</b> Pagos por Yape verificados manualmente</span>
+          <span><b class="check" aria-hidden="true">✓</b> Recargas realizadas manualmente</span>
         </div>
       </div>
     </section>
 
+    <div class="wrap" id="store-message" role="status" aria-live="polite"></div>
+
     <section class="catalog wrap" id="diamantes">
       <div class="section-heading">
         <div><div class="section-kicker">Elige tu recarga</div><h2>Paquetes de diamantes</h2></div>
-        <p class="section-copy">Selecciona el paquete que buscas y completa los datos para enviar tu pedido.</p>
+        <p class="section-copy">Elige tu paquete, registra tu pedido y paga con Yape. Verificaremos el pago manualmente.</p>
       </div>
       <div class="product-grid" id="diamond-products" aria-label="Paquetes de diamantes"></div>
 
@@ -324,16 +364,69 @@
     <section class="payments" id="pagos">
       <div class="wrap payment-panel">
         <div>
-          <div class="section-kicker">Paga a tu manera</div>
-          <h2>Métodos de pago</h2>
-          <p>Selecciona tu método al completar el pedido.</p>
+          <div class="section-kicker">Pago manual y seguro</div>
+          <h2>Yape</h2>
+          <p>Envía el importe exacto y adjunta tu comprobante. El pago queda pendiente hasta que lo verifiquemos en la cuenta.</p>
         </div>
-        <div class="payment-logos" aria-label="Yape, PayPal y Prexpe">
-          <span class="payment-logo yape"><b aria-hidden="true">Y</b>Yape</span>
-          <span class="payment-logo paypal"><b aria-hidden="true">P</b>PayPal</span>
-          <span class="payment-logo prexpe"><b aria-hidden="true">P</b>Prexpe</span>
-        </div>
+        <a class="payment-logo yape" href="https://wa.me/51979985875" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">Y</b>Yape · +51 979 985 875</a>
       </div>
+    </section>
+
+    <section class="wrap service-sections">
+      <section id="seguimiento" class="service-panel">
+        <div class="section-kicker">Consulta privada</div>
+        <h2>Consultar mi pedido</h2>
+        <p class="section-copy">Ingresa el número de pedido y el token privado que recibiste al crearlo.</p>
+        <form id="tracking-form" class="inline-form">
+          <label class="field"><span class="field-label">Número de pedido</span><input name="orderNumber" required maxlength="20" placeholder="JHX-XXXXXXXXXX"></label>
+          <label class="field"><span class="field-label">Token privado</span><input name="accessToken" required minlength="32" maxlength="128" autocomplete="off"></label>
+          <button class="button button-primary" type="submit">Consultar</button>
+        </form>
+        <div id="tracking-result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="administracion" class="service-panel">
+        <div class="section-kicker">Acceso restringido</div>
+        <h2>Administración</h2>
+        <p class="section-copy">Solo usuarios autorizados pueden revisar pedidos y verificar pagos.</p>
+        <form id="admin-login-form" class="inline-form">
+          <label class="field"><span class="field-label">Correo administrador</span><input name="email" type="email" autocomplete="username" required></label>
+          <label class="field"><span class="field-label">Contraseña</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary" type="submit">Iniciar sesión</button>
+        </form>
+        <div id="admin-message" role="status" aria-live="polite"></div>
+        <div id="admin-dashboard" hidden>
+          <div class="admin-heading">
+            <h3>Panel de pedidos</h3>
+            <button type="button" class="button button-quiet" id="admin-logout">Cerrar sesión</button>
+          </div>
+          <div id="admin-stats" class="admin-stats"></div>
+          <div class="admin-tools">
+            <input id="admin-search" type="search" placeholder="Buscar por pedido, nombre o ID">
+            <select id="admin-status-filter" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="payment_pending">Pago pendiente</option>
+              <option value="payment_confirmed">Pago confirmado</option>
+              <option value="recharge_in_progress">Recarga en proceso</option>
+              <option value="completed">Completados</option>
+              <option value="rejected">Rechazados</option>
+              <option value="refunded">Reembolsados</option>
+            </select>
+            <button type="button" class="button button-quiet" id="admin-refresh">Actualizar pedidos</button>
+          </div>
+          <div id="admin-orders" class="admin-orders"></div>
+          <div class="admin-settings">
+            <h3>Configuración de tienda</h3>
+            <form id="settings-form" class="inline-form">
+              <label class="field"><span class="field-label">Número de Yape</span><input name="yapePhone" value="51979985875" inputmode="numeric" required></label>
+              <label class="field"><span class="field-label">Máximo de pedidos pendientes</span><input name="pendingLimit" type="number" min="1" max="500" value="50" required></label>
+              <label class="maintenance-toggle"><input name="maintenance" type="checkbox"> Activar modo mantenimiento</label>
+              <button class="button button-primary" type="submit">Guardar configuración</button>
+            </form>
+            <div id="settings-message" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -350,7 +443,7 @@
 
   <dialog id="order-dialog" aria-labelledby="modal-title">
     <div class="modal-head">
-      <div><div class="section-kicker">Pedido por WhatsApp</div><h2 id="modal-title">Completa tus datos</h2></div>
+      <div><div class="section-kicker">Pedido con Yape</div><h2 id="modal-title">Completa tus datos</h2></div>
       <button class="icon-button" type="button" id="close-dialog" aria-label="Cerrar formulario">✕</button>
     </div>
     <div class="order-summary" aria-live="polite">
@@ -362,9 +455,13 @@
         <span class="field-label">ID de Free Fire</span>
         <input id="player-id" name="playerId" type="text" inputmode="numeric" autocomplete="off" placeholder="Ingresa tu ID de jugador" required maxlength="30" pattern="[0-9]{5,30}" title="Ingresa un ID de jugador numérico (mínimo 5 dígitos).">
       </label>
-      <label class="field" for="player-name">
-        <span class="field-label">Nombre del jugador <span class="optional">(opcional)</span></span>
-        <input id="player-name" name="playerName" type="text" autocomplete="nickname" placeholder="Tu nombre en el juego" maxlength="60">
+      <label class="field" for="customer-name">
+        <span class="field-label">Tu nombre</span>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name" placeholder="Nombre para identificar el pedido" required maxlength="80">
+      </label>
+      <label class="field" for="confirm-player-id">
+        <span class="field-label">Confirma tu ID de Free Fire</span>
+        <input id="confirm-player-id" name="confirmPlayerId" type="text" inputmode="numeric" autocomplete="off" placeholder="Escribe de nuevo tu ID" required maxlength="30" pattern="[0-9]{5,30}">
       </label>
       <fieldset class="field" id="diamond-method-field" style="padding:0;border:0;margin-inline:0" hidden>
         <legend class="field-label">Método de recarga de diamantes</legend>
@@ -380,148 +477,610 @@
         </div>
         <p class="method-note">El método económico solo está disponible para algunos ID. El vendedor confirmará la disponibilidad.</p>
       </fieldset>
-      <fieldset class="field" style="padding:0;border:0;margin-inline:0">
-        <legend class="field-label">Método de pago</legend>
-        <div class="payment-options">
-          <label class="payment-option"><input type="radio" name="payment" value="Yape" required><span>Yape</span></label>
-          <label class="payment-option"><input type="radio" name="payment" value="PayPal"><span>PayPal</span></label>
-          <label class="payment-option"><input type="radio" name="payment" value="Prexpe"><span>Prexpe</span></label>
-        </div>
-      </fieldset>
-      <button class="button button-primary submit-order" type="submit">Continuar a WhatsApp <span aria-hidden="true">↗</span></button>
-      <p class="form-note">WhatsApp se abrirá con tu pedido listo para enviar. No se realizará ningún pago desde esta página.</p>
+      <p class="form-note">El precio se valida en la base de datos. El pedido no se considera pagado hasta la verificación manual.</p>
+      <button class="button button-primary submit-order" type="submit">Crear pedido</button>
     </form>
+    <section id="order-created" class="order-created" hidden>
+      <p class="success-note">Pedido recibido. El pago está pendiente de verificación.</p>
+      <div class="order-token-box"><span>Número de pedido</span><strong id="created-order-number"></strong><span>Token privado para consultar tu pedido</span><code id="created-order-token"></code></div>
+      <p id="yape-instructions"></p>
+      <form id="receipt-form">
+        <label class="field"><span class="field-label">Comprobante (JPG, PNG o WebP; máximo 3 MB)</span><input name="receipt" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <label class="field"><span class="field-label">Número de operación <span class="optional">(si aparece)</span></span><input name="transactionNumber" maxlength="80"></label>
+        <button class="button button-primary submit-order" type="submit">Enviar comprobante</button>
+      </form>
+      <div id="receipt-message" role="status" aria-live="polite"></div>
+      <button class="button button-quiet submit-order" id="close-order" type="button">Listo</button>
+    </section>
   </dialog>
 
   <script>
     (() => {
       "use strict";
 
-      const products = [
-        { id: "diamonds-110", category: "Diamantes", name: "110 diamantes", economicPrice: 2.90, unlimitedPrice: 3.30, group: "diamond" },
-        { id: "diamonds-341", category: "Diamantes", name: "341 diamantes", economicPrice: 8.00, unlimitedPrice: 9.50, group: "diamond" },
-        { id: "diamonds-572", category: "Diamantes", name: "572 diamantes", economicPrice: 13.00, unlimitedPrice: 15.50, group: "diamond" },
-        { id: "diamonds-1166", category: "Diamantes", name: "1,166 diamantes", economicPrice: 24.00, unlimitedPrice: 28.50, group: "diamond" },
-        { id: "diamonds-2400", category: "Diamantes", name: "2,400 diamantes", economicPrice: 44.00, unlimitedPrice: 54.00, group: "diamond" },
-        { id: "diamonds-6160", category: "Diamantes", name: "6,160 diamantes", economicPrice: 99.00, unlimitedPrice: 129.00, group: "diamond" },
-        { id: "pass", category: "Pases", name: "Pase", price: 5.00, group: "pass" },
-        { id: "fragments-300", category: "Fragmentos universales", name: "300 fragmentos", price: 35, group: "fragment" },
-        { id: "fragments-500", category: "Fragmentos universales", name: "500 fragmentos", price: 50, group: "fragment" },
-        { id: "fragments-800", category: "Fragmentos universales", name: "800 fragmentos", price: 75, group: "fragment" },
-        { id: "fragments-900", category: "Fragmentos universales", name: "900 fragmentos", price: 85, group: "fragment" },
-        { id: "fragments-1100", category: "Fragmentos universales", name: "1,100 fragmentos", price: 105, group: "fragment" },
-        { id: "fragments-1200", category: "Fragmentos universales", name: "1,200 fragmentos", price: 120, group: "fragment" },
-        { id: "fragments-1450", category: "Fragmentos universales", name: "1,450 fragmentos", price: 135, group: "fragment" }
-      ];
-
+      const SUPABASE_URL = "https://tuxnccyobeecujqkjvbd.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_RsLzAk8pkp33Oiw1zIpYVA_OVD9Yj7n";
+      const API = `${SUPABASE_URL}/rest/v1`;
+      const DEFAULT_YAPE_PHONE = "51979985875";
       const icon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.8 8 6.1L12 21 4 8.9l8-6.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8.9h16M8 8.9l4 12.1 4-12.1-4-6.1-4 6.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-      const formatPrice = (price) => `S/${price.toFixed(2)}`;
-      const dialog = document.getElementById("order-dialog");
-      const form = document.getElementById("order-form");
+      const stateLabels = {
+        payment_pending: "Pago pendiente de verificación",
+        payment_confirmed: "Recarga pendiente",
+        recharge_in_progress: "Recarga en proceso",
+        completed: "Recarga realizada con éxito",
+        rejected: "Pedido rechazado",
+        refunded: "Reembolsado"
+      };
+      const containers = {
+        Diamantes: "diamond-products",
+        Pases: "pass-products",
+        "Fragmentos universales": "fragment-products"
+      };
+      let products = [];
+      let settings = { maintenance_enabled: false, maintenance_message: "", yape_phone: null, pending_order_limit: 50 };
       let selectedProduct = null;
+      let activeOrder = null;
+      let adminSession = null;
+      let adminOrders = [];
+
+      const dialog = document.getElementById("order-dialog");
+      const orderForm = document.getElementById("order-form");
+      const createdPanel = document.getElementById("order-created");
       const diamondMethodField = document.getElementById("diamond-method-field");
+      const formatPrice = (price) => `S/${Number(price).toFixed(2)}`;
+
+      async function api(path, options = {}, token = SUPABASE_KEY) {
+        const headers = new Headers(options.headers || {});
+        headers.set("apikey", SUPABASE_KEY);
+        headers.set("Authorization", `Bearer ${token}`);
+        if (options.body && !(options.body instanceof FormData) && !(options.body instanceof Blob)) {
+          headers.set("Content-Type", "application/json");
+          options.body = JSON.stringify(options.body);
+        }
+        const response = await fetch(`${API}${path}`, { ...options, headers });
+        const text = await response.text();
+        let body = null;
+        if (text) {
+          try { body = JSON.parse(text); } catch { body = text; }
+        }
+        if (!response.ok) {
+          const message = typeof body === "object" && body
+            ? body.message || body.msg || body.error_description || body.error
+            : body;
+          throw new Error(message || `Error HTTP ${response.status}`);
+        }
+        return body;
+      }
+
+      function showMessage(target, message, type = "") {
+        const element = typeof target === "string" ? document.getElementById(target) : target;
+        element.className = message ? `notice ${type}`.trim() : "";
+        element.textContent = message;
+      }
+
+      function productGroup(product) {
+        if (product.category === "Diamantes") return "diamond";
+        if (product.category === "Pases") return "pass";
+        return "fragment";
+      }
+
+      function renderProducts() {
+        Object.values(containers).forEach((id) => {
+          document.getElementById(id).replaceChildren();
+        });
+        products.forEach((product) => {
+          const containerId = containers[product.category];
+          if (!containerId) return;
+          const card = document.createElement("article");
+          card.className = "product-card";
+          const top = document.createElement("div");
+          top.className = "product-top";
+          const productIcon = document.createElement("span");
+          productIcon.className = "product-icon";
+          productIcon.innerHTML = icon;
+          const tag = document.createElement("span");
+          tag.className = "product-tag";
+          tag.textContent = product.category;
+          top.append(productIcon, tag);
+          const name = document.createElement("h3");
+          name.className = "product-name";
+          name.textContent = product.name;
+          const detail = document.createElement("span");
+          detail.className = "product-detail";
+          detail.textContent = productGroup(product) === "diamond" ? "*Económico sujeto a disponibilidad del ID" : "Recarga Free Fire";
+          const bottom = document.createElement("div");
+          const group = productGroup(product);
+          bottom.className = `product-bottom${group === "diamond" ? " diamond-bottom" : ""}`;
+          if (group === "diamond") {
+            const priceList = document.createElement("div");
+            priceList.className = "diamond-prices";
+            [
+              ["ECONÓMICO*", product.economic_price, ""],
+              ["ILIMITADO", product.unlimited_price, "unlimited"]
+            ].forEach(([label, amount, extraClass]) => {
+              const row = document.createElement("div");
+              row.className = `diamond-price-row ${extraClass}`.trim();
+              const labelElement = document.createElement("span");
+              labelElement.textContent = label;
+              const priceElement = document.createElement("strong");
+              priceElement.textContent = formatPrice(amount);
+              row.append(labelElement, priceElement);
+              priceList.append(row);
+            });
+            card.append(top, name, detail, priceList);
+          } else {
+            const price = document.createElement("span");
+            price.className = "product-price";
+            price.textContent = `${formatPrice(product.fixed_price)} PEN`;
+            bottom.append(price);
+            card.append(top, name, detail);
+          }
+          const buy = document.createElement("button");
+          buy.className = "button button-primary buy-button";
+          buy.type = "button";
+          buy.dataset.product = product.id;
+          buy.textContent = "Comprar";
+          buy.disabled = settings.maintenance_enabled;
+          bottom.append(buy);
+          card.append(bottom);
+          document.getElementById(containerId).append(card);
+        });
+      }
+
+      async function loadStore() {
+        try {
+          const [productRows, settingsRows] = await Promise.all([
+            api("/products?select=id,name,category,diamonds,fixed_price,economic_price,unlimited_price,active,available&active=eq.true&available=eq.true&order=category,diamonds.nullslast"),
+            api("/store_settings?select=maintenance_enabled,maintenance_message,yape_phone,pending_order_limit&id=eq.1")
+          ]);
+          if (!Array.isArray(productRows) || !Array.isArray(settingsRows) || !settingsRows[0]) {
+            throw new Error("Supabase no devolvió el catálogo o la configuración esperados.");
+          }
+          products = productRows;
+          settings = { ...settings, ...settingsRows[0] };
+          renderProducts();
+          if (settings.maintenance_enabled) {
+            showMessage("store-message", settings.maintenance_message || "La tienda está temporalmente en mantenimiento.");
+          }
+        } catch (error) {
+          showMessage("store-message", `No se pudo conectar con la tienda. No realices pagos hasta que carguen los productos. Detalle: ${error.message}`, "error");
+        }
+      }
 
       function getSelectedPrice() {
-        if (selectedProduct.group !== "diamond") return selectedProduct.price;
-        const method = new FormData(form).get("diamondMethod");
-        return method ? selectedProduct[`${method}Price`] : null;
+        if (!selectedProduct) return null;
+        if (selectedProduct.category !== "Diamantes") return Number(selectedProduct.fixed_price);
+        const method = new FormData(orderForm).get("diamondMethod");
+        return method ? Number(selectedProduct[`${method}_price`]) : null;
       }
 
       function updateOrderSummary() {
         if (!selectedProduct) return;
-        const method = new FormData(form).get("diamondMethod");
-        const methodLabel = method === "economic" ? "Método económico" : "Método ilimitado";
-        document.getElementById("summary-product").textContent =
-          `${selectedProduct.category} · ${selectedProduct.name}${selectedProduct.group === "diamond" && method ? ` · ${methodLabel}` : ""}`;
+        const method = new FormData(orderForm).get("diamondMethod");
+        const methodLabel = method === "economic" ? " · Económico" : method === "unlimited" ? " · Ilimitado" : "";
+        document.getElementById("summary-product").textContent = `${selectedProduct.category} · ${selectedProduct.name}${methodLabel}`;
         const price = getSelectedPrice();
-        document.getElementById("summary-price").textContent =
-          price === null ? "Elige método" : `${formatPrice(price)} PEN`;
+        document.getElementById("summary-price").textContent = price === null ? "Elige método" : `${formatPrice(price)} PEN`;
       }
 
-      function renderProducts(group, containerId) {
-        const container = document.getElementById(containerId);
-        const fragment = document.createDocumentFragment();
-        products.filter((product) => product.group === group).forEach((product) => {
-          const card = document.createElement("article");
-          card.className = "product-card";
-          const diamondPrices = product.group === "diamond"
-            ? `<div class="diamond-prices">
-                <div class="diamond-price-row"><span>ECONÓMICO*</span><strong>${formatPrice(product.economicPrice)}</strong></div>
-                <div class="diamond-price-row unlimited"><span>ILIMITADO</span><strong>${formatPrice(product.unlimitedPrice)}</strong></div>
-              </div>`
-            : "";
-          const standardPrice = product.group !== "diamond"
-            ? `<span class="product-price">${formatPrice(product.price)} <small>PEN</small></span>`
-            : "";
-          card.innerHTML = `
-            <div class="product-top">
-              <span class="product-icon">${icon}</span>
-              <span class="product-tag">${product.category}</span>
-            </div>
-            <h3 class="product-name">${product.name}</h3>
-            <span class="product-detail">${product.group === "diamond" ? "*Sujeto a disponibilidad del ID" : "Recarga Free Fire"}</span>
-            ${diamondPrices}
-            <div class="product-bottom${product.group === "diamond" ? " diamond-bottom" : ""}">
-              ${standardPrice}
-              <button class="button button-primary buy-button" type="button" data-product="${product.id}">Comprar</button>
-            </div>`;
-          fragment.append(card);
-        });
-        container.append(fragment);
+      function makeAccessToken() {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
       }
 
-      renderProducts("diamond", "diamond-products");
-      renderProducts("pass", "pass-products");
-      renderProducts("fragment", "fragment-products");
+      function setBusy(form, busy, buttonText = "Procesando…") {
+        const button = form.querySelector('button[type="submit"]');
+        if (!button) return;
+        if (busy) {
+          button.dataset.originalText = button.textContent;
+          button.textContent = buttonText;
+          button.disabled = true;
+        } else {
+          button.textContent = button.dataset.originalText || button.textContent;
+          button.disabled = false;
+        }
+      }
+
+      function setOrderYapeDetails(phone, price) {
+        const formattedPhone = phone.startsWith("51") ? `+${phone}` : phone;
+        document.getElementById("yape-instructions").textContent =
+          `Yapea exactamente ${formatPrice(price)} al ${formattedPhone}. El pago quedará pendiente hasta que el administrador lo verifique manualmente.`;
+      }
+
       document.getElementById("year").textContent = new Date().getFullYear();
+      loadStore();
 
       document.addEventListener("click", (event) => {
         const button = event.target.closest("[data-product]");
         if (!button) return;
         selectedProduct = products.find((product) => product.id === button.dataset.product);
-        if (!selectedProduct) return;
-        form.reset();
-        diamondMethodField.hidden = selectedProduct.group !== "diamond";
-        if (selectedProduct.group === "diamond") {
-          document.getElementById("economic-method-price").textContent = `${formatPrice(selectedProduct.economicPrice)} PEN`;
-          document.getElementById("unlimited-method-price").textContent = `${formatPrice(selectedProduct.unlimitedPrice)} PEN`;
+        if (!selectedProduct || settings.maintenance_enabled) return;
+        orderForm.reset();
+        orderForm.hidden = false;
+        createdPanel.hidden = true;
+        document.getElementById("receipt-message").textContent = "";
+        diamondMethodField.hidden = selectedProduct.category !== "Diamantes";
+        diamondMethodField.querySelectorAll('input[name="diamondMethod"]').forEach((input) => {
+          input.required = selectedProduct.category === "Diamantes";
+        });
+        if (selectedProduct.category === "Diamantes") {
+          document.getElementById("economic-method-price").textContent = `${formatPrice(selectedProduct.economic_price)} PEN`;
+          document.getElementById("unlimited-method-price").textContent = `${formatPrice(selectedProduct.unlimited_price)} PEN`;
         }
         updateOrderSummary();
         dialog.showModal();
         document.getElementById("player-id").focus();
       });
 
-      form.addEventListener("change", (event) => {
+      orderForm.addEventListener("change", (event) => {
         if (event.target.name === "diamondMethod") updateOrderSummary();
       });
 
       document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+      document.getElementById("close-order").addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog) dialog.close();
       });
 
-      form.addEventListener("submit", (event) => {
+      orderForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (!selectedProduct || !form.reportValidity()) return;
-
-        const data = new FormData(form);
+        if (!selectedProduct || !orderForm.reportValidity()) return;
+        const data = new FormData(orderForm);
         const playerId = String(data.get("playerId")).trim();
-        const playerName = String(data.get("playerName")).trim();
-        const payment = String(data.get("payment"));
-        const diamondMethod = String(data.get("diamondMethod") || "");
-        const price = getSelectedPrice();
-        const message = [
-          "Hola, quiero realizar este pedido en JHOXX.STORE:",
-          `Producto: ${selectedProduct.category} - ${selectedProduct.name}`,
-          ...(selectedProduct.group === "diamond" ? [`Método de recarga: ${diamondMethod === "economic" ? "Económico (sujeto a disponibilidad del ID)" : "Ilimitado"}`] : []),
-          `Precio: ${formatPrice(price)} PEN`,
-          `ID de Free Fire: ${playerId}`,
-          ...(playerName ? [`Nombre del jugador: ${playerName}`] : []),
-          `Método de pago: ${payment}`
-        ].join("\n");
-        const whatsappUrl = `https://wa.me/51979985875?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        const confirmedId = String(data.get("confirmPlayerId")).trim();
+        if (playerId !== confirmedId) {
+          showMessage("store-message", "Los ID ingresados no coinciden. Verifícalos e inténtalo otra vez.", "error");
+          document.getElementById("confirm-player-id").focus();
+          return;
+        }
+        const method = selectedProduct.category === "Diamantes" ? String(data.get("diamondMethod")) : null;
+        const token = makeAccessToken();
+        setBusy(orderForm, true, "Creando pedido…");
+        try {
+          const result = await api("/rpc/create_store_order", {
+            method: "POST",
+            body: {
+              p_customer_name: String(data.get("customerName")).trim(),
+              p_player_id: playerId,
+              p_confirm_player_id: confirmedId,
+              p_product_id: selectedProduct.id,
+              p_diamond_method: method,
+              p_access_token: token
+            }
+          });
+          const created = Array.isArray(result) ? result[0] : result;
+          if (!created?.order_number || !created?.access_token) {
+            throw new Error("No se recibió el número de pedido. Contacta a la tienda antes de pagar.");
+          }
+          const price = getSelectedPrice();
+          activeOrder = {
+            orderNumber: created.order_number,
+            accessToken: created.access_token,
+            price
+          };
+          sessionStorage.setItem(`jhoxx-order-${created.order_number}`, created.access_token);
+          orderForm.hidden = true;
+          createdPanel.hidden = false;
+          document.getElementById("created-order-number").textContent = created.order_number;
+          document.getElementById("created-order-token").textContent = created.access_token;
+          setOrderYapeDetails(settings.yape_phone || DEFAULT_YAPE_PHONE, price);
+        } catch (error) {
+          showMessage("store-message", `No se pudo crear el pedido: ${error.message}`, "error");
+        } finally {
+          setBusy(orderForm, false);
+        }
       });
+
+      document.getElementById("receipt-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!activeOrder || !form.reportValidity()) return;
+        const data = new FormData(form);
+        const file = data.get("receipt");
+        if (!(file instanceof File) || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+          showMessage("receipt-message", "Adjunta una imagen JPG, PNG o WebP de máximo 3 MB.", "error");
+          return;
+        }
+        const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+        const path = `${activeOrder.orderNumber}/${activeOrder.accessToken}/receipt.${extension}`;
+        setBusy(form, true, "Subiendo comprobante…");
+        try {
+          const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/order-receipts/${path.split("/").map(encodeURIComponent).join("/")}`, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              "Content-Type": file.type,
+              "x-upsert": "false"
+            },
+            body: file
+          });
+          if (!uploadResponse.ok) {
+            const responseText = await uploadResponse.text();
+            throw new Error(responseText || `Error HTTP ${uploadResponse.status}`);
+          }
+          await api("/rpc/attach_order_receipt", {
+            method: "POST",
+            body: {
+              p_order_number: activeOrder.orderNumber,
+              p_access_token: activeOrder.accessToken,
+              p_object_path: path,
+              p_transaction_number: String(data.get("transactionNumber") || "").trim() || null
+            }
+          });
+          showMessage("receipt-message", "Comprobante recibido. El pago sigue pendiente de verificación manual.", "success");
+          form.reset();
+        } catch (error) {
+          showMessage("receipt-message", `No se pudo registrar el comprobante: ${error.message}`, "error");
+        } finally {
+          setBusy(form, false);
+        }
+      });
+
+      document.getElementById("tracking-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        showMessage("tracking-result", "Consultando pedido…");
+        try {
+          const rows = await api("/rpc/get_public_order_status", {
+            method: "POST",
+            body: {
+              p_order_number: String(data.get("orderNumber")).trim(),
+              p_access_token: String(data.get("accessToken")).trim()
+            }
+          });
+          if (!Array.isArray(rows) || !rows[0]) throw new Error("No encontramos ese pedido. Revisa el número y el token privado.");
+          const order = rows[0];
+          const timestamp = new Date(order.updated_at).toLocaleString("es-PE");
+          showMessage("tracking-result", `Pedido ${order.order_number}: ${stateLabels[order.status] || order.status}. Última actualización: ${timestamp}.${order.rejection_reason ? ` Motivo: ${order.rejection_reason}` : ""}`, "success");
+        } catch (error) {
+          showMessage("tracking-result", error.message, "error");
+        }
+      });
+
+      async function signInAdmin(email, password) {
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.msg || result.message || "No se pudo iniciar sesión.");
+        adminSession = result;
+        try {
+          await loadAdminOrders();
+        } catch (error) {
+          adminSession = null;
+          throw new Error(`La cuenta no tiene acceso administrativo: ${error.message}`);
+        }
+      }
+
+      async function loadAdminOrders() {
+        if (!adminSession?.access_token) throw new Error("Inicia sesión.");
+        const rows = await api("/orders?select=*&order=created_at.desc&limit=200", {}, adminSession.access_token);
+        if (!Array.isArray(rows)) throw new Error("Respuesta de pedidos inválida.");
+        adminOrders = rows;
+        renderAdmin();
+      }
+
+      function renderAdmin() {
+        document.getElementById("admin-login-form").hidden = true;
+        document.getElementById("admin-dashboard").hidden = false;
+        const total = adminOrders.length;
+        const pending = adminOrders.filter((order) => order.status === "payment_pending").length;
+        const recharge = adminOrders.filter((order) => ["payment_confirmed", "recharge_in_progress"].includes(order.status)).length;
+        const completed = adminOrders.filter((order) => order.status === "completed");
+        const income = completed.reduce((sum, order) => sum + Number(order.unit_price), 0);
+        const stats = [
+          ["Pedidos recientes", total],
+          ["Pagos por verificar", pending],
+          ["Recargas pendientes", recharge],
+          ["Completados", completed.length],
+          ["Ingresos completados", formatPrice(income)]
+        ];
+        document.getElementById("admin-stats").replaceChildren(...stats.map(([label, value]) => {
+          const item = document.createElement("div");
+          item.className = "admin-stat";
+          const title = document.createElement("span");
+          title.textContent = label;
+          const amount = document.createElement("strong");
+          amount.textContent = value;
+          item.append(title, amount);
+          return item;
+        }));
+        const query = document.getElementById("admin-search").value.trim().toLowerCase();
+        const status = document.getElementById("admin-status-filter").value;
+        const list = adminOrders.filter((order) => {
+          const matchesQuery = !query || [order.order_number, order.customer_name, order.player_id, order.product_name].some((value) => String(value || "").toLowerCase().includes(query));
+          return matchesQuery && (!status || order.status === status);
+        });
+        const root = document.getElementById("admin-orders");
+        root.replaceChildren();
+        list.forEach((order) => {
+          const card = document.createElement("article");
+          card.className = "admin-order";
+          const header = document.createElement("header");
+          const title = document.createElement("h4");
+          title.textContent = `${order.order_number} · ${stateLabels[order.status] || order.status}`;
+          header.append(title);
+          const details = document.createElement("p");
+          details.textContent = `${order.customer_name} · ID ${order.player_id} · ${order.product_name}${order.diamond_method ? ` (${order.diamond_method})` : ""} · ${formatPrice(order.unit_price)} · ${new Date(order.created_at).toLocaleString("es-PE")}`;
+          card.append(header, details);
+          if (order.transaction_number) {
+            const transaction = document.createElement("p");
+            transaction.textContent = `Operación: ${order.transaction_number}`;
+            card.append(transaction);
+          }
+          const actions = document.createElement("div");
+          actions.className = "admin-order-actions";
+          if (order.receipt_path) addAdminButton(actions, "Ver comprobante", () => viewPrivateFile("order-receipts", order.receipt_path));
+          if (order.status === "payment_pending") {
+            addAdminButton(actions, "Confirmar pago", () => adminAction("admin_set_payment_status", { p_order_number: order.order_number, p_approved: true, p_rejection_reason: null }));
+            addAdminButton(actions, "Rechazar pago", async () => {
+              const reason = prompt("Escribe el motivo del rechazo:");
+              if (!reason?.trim()) return;
+              await adminAction("admin_set_payment_status", { p_order_number: order.order_number, p_approved: false, p_rejection_reason: reason.trim() });
+            }, "danger");
+          }
+          if (order.status === "payment_confirmed") {
+            addAdminButton(actions, "Iniciar recarga", () => adminAction("admin_start_recharge", { p_order_number: order.order_number }));
+          }
+          if (["payment_confirmed", "recharge_in_progress"].includes(order.status)) {
+            addAdminButton(actions, "Recarga realizada con éxito", () => {
+              if (confirm("Confirma que ya realizaste manualmente la recarga.")) {
+                return adminAction("admin_complete_recharge", { p_order_number: order.order_number, p_completion_proof_path: null });
+              }
+            });
+          }
+          if (order.completion_proof_path) addAdminButton(actions, "Ver captura de recarga", () => viewPrivateFile("admin-proofs", order.completion_proof_path));
+          if (order.status !== "refunded" && order.status !== "rejected") {
+            addAdminButton(actions, "Registrar reembolso", async () => {
+              const amount = prompt(`Monto del reembolso (máximo ${order.unit_price}):`);
+              if (amount === null) return;
+              const reason = prompt("Motivo del reembolso:");
+              if (!reason?.trim()) return;
+              await adminAction("admin_record_refund", {
+                p_order_number: order.order_number,
+                p_amount: Number(amount),
+                p_reason: reason.trim(),
+                p_status: "processed"
+              });
+            }, "danger");
+          }
+          const notification = adminOrders.find((row) => row.id === order.id);
+          if (notification?.receipt_path && order.status === "payment_pending") {
+            addAdminButton(actions, "Avisar por WhatsApp", () => {
+              const message = `Pedido ${order.order_number}: ${order.customer_name}, ID ${order.player_id}, ${order.product_name}, ${formatPrice(order.unit_price)}. Revisar comprobante y verificar Yape.`;
+              window.open(`https://wa.me/${settings.support_whatsapp || DEFAULT_YAPE_PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+            });
+          }
+          card.append(actions);
+          root.append(card);
+        });
+        if (!list.length) {
+          const empty = document.createElement("p");
+          empty.className = "notice";
+          empty.textContent = "No hay pedidos que coincidan con el filtro.";
+          root.append(empty);
+        }
+      }
+
+      function addAdminButton(root, label, action, extraClass = "") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `button button-quiet ${extraClass}`.trim();
+        button.textContent = label;
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            await action();
+          } catch (error) {
+            showMessage("admin-message", error.message, "error");
+          } finally {
+            button.disabled = false;
+          }
+        });
+        root.append(button);
+      }
+
+      async function adminAction(functionName, body) {
+        await api(`/rpc/${functionName}`, { method: "POST", body }, adminSession.access_token);
+        showMessage("admin-message", "Cambio guardado.", "success");
+        await loadAdminOrders();
+      }
+
+      async function viewPrivateFile(bucket, path) {
+        const endpoint = `${SUPABASE_URL}/storage/v1/object/sign/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${adminSession.access_token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ expiresIn: 120 })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "No se pudo abrir el archivo privado.");
+        const signedPath = result.signedURL || result.signedUrl;
+        window.open(signedPath.startsWith("http") ? signedPath : `${SUPABASE_URL}/storage/v1${signedPath}`, "_blank", "noopener,noreferrer");
+      }
+
+      document.getElementById("admin-login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        setBusy(form, true, "Verificando…");
+        try {
+          await signInAdmin(String(data.get("email")), String(data.get("password")));
+          showMessage("admin-message", "Sesión administrativa iniciada.", "success");
+        } catch (error) {
+          showMessage("admin-message", error.message, "error");
+        } finally {
+          setBusy(form, false);
+          form.reset();
+        }
+      });
+
+      document.getElementById("admin-logout").addEventListener("click", async () => {
+        try {
+          if (adminSession?.access_token) {
+            await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+              method: "POST",
+              headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${adminSession.access_token}` }
+            });
+          }
+        } finally {
+          adminSession = null;
+          adminOrders = [];
+          document.getElementById("admin-dashboard").hidden = true;
+          document.getElementById("admin-login-form").hidden = false;
+          showMessage("admin-message", "Sesión cerrada.");
+        }
+      });
+      document.getElementById("admin-refresh").addEventListener("click", async () => {
+        try {
+          await loadAdminOrders();
+          showMessage("admin-message", "Pedidos actualizados.", "success");
+        } catch (error) {
+          showMessage("admin-message", error.message, "error");
+        }
+      });
+      document.getElementById("admin-search").addEventListener("input", renderAdmin);
+      document.getElementById("admin-status-filter").addEventListener("change", renderAdmin);
+
+      document.getElementById("settings-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!adminSession || !event.currentTarget.reportValidity()) return;
+        const data = new FormData(event.currentTarget);
+        try {
+          await api("/store_settings?id=eq.1", {
+            method: "PATCH",
+            headers: { Prefer: "return=minimal" },
+            body: {
+              yape_phone: String(data.get("yapePhone")).replace(/\D/g, ""),
+              pending_order_limit: Number(data.get("pendingLimit")),
+              maintenance_enabled: data.get("maintenance") === "on",
+              updated_at: new Date().toISOString()
+            }
+          }, adminSession.access_token);
+          showMessage("settings-message", "Configuración guardada.", "success");
+          await loadStore();
+        } catch (error) {
+          showMessage("settings-message", error.message, "error");
+        }
+      });
+
+      document.getElementById("tracking-form").addEventListener("input", (event) => {
+        const form = event.currentTarget;
+        const token = form.elements.accessToken.value.trim();
+        if (token.length >= 32) sessionStorage.setItem(`jhoxx-order-${form.elements.orderNumber.value.trim()}`, token);
+      });
+
+      // Terms are presented without claiming automatic payment verification.
+      const terms = document.createElement("section");
+      terms.className = "wrap terms";
+      terms.innerHTML = `<h2>Términos de compra</h2><p>El cliente debe revisar el producto, precio e ID de Free Fire antes de confirmar. Los pagos se realizan por Yape y se verifican manualmente en la cuenta del vendedor; un comprobante por sí solo no confirma el pago. La recarga se realiza manualmente después de verificar el pago. Los tiempos dependen de la atención disponible. Un ID incorrecto puede impedir completar el pedido. Para cancelaciones, reembolsos, privacidad o ayuda, contacta al vendedor por <a href="https://wa.me/51979985875">WhatsApp</a>. Los datos del pedido se usan para procesar y dar seguimiento a la compra.</p>`;
+      document.querySelector("footer").before(terms);
     })();
   </script>
 </body>
