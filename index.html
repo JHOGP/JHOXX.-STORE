@@ -279,8 +279,9 @@
     }
     @media (max-width: 420px) {
       .wrap { width: calc(100% - 28px); }
-      .nav-links { gap: 10px; }
-      .nav-links a:not(.nav-cta) { display: none; }
+      .nav { flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+      .nav-links { flex: 1 1 100%; justify-content: flex-start; gap: 7px; overflow-x: auto; padding-bottom: 3px; }
+      .nav-links a { flex: 0 0 auto; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 10px; white-space: nowrap; }
       .product-grid { gap: 9px; }
       .product-card { min-height: 181px; padding: 13px; }
       .product-icon { width: 34px; height: 34px; }
@@ -638,6 +639,10 @@
           }
           products = productRows;
           settings = { ...settings, ...settingsRows[0] };
+          const settingsForm = document.getElementById("settings-form");
+          settingsForm.elements.yapePhone.value = settings.yape_phone || DEFAULT_YAPE_PHONE;
+          settingsForm.elements.pendingLimit.value = settings.pending_order_limit;
+          settingsForm.elements.maintenance.checked = settings.maintenance_enabled;
           renderProducts();
           if (settings.maintenance_enabled) {
             showMessage("store-message", settings.maintenance_message || "La tienda está temporalmente en mantenimiento.");
